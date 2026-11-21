@@ -34,17 +34,53 @@ El script SQL crea la estructura necesaria, pero no necesariamente incluye usuar
 
 ## Historias de usuario y estado del avance
 
-Durante este avance se trabajó por módulos, con desarrollo en ramas individuales e integración mediante Pull Requests a `main`.
+Durante el segundo avance de GymSystem se implementaron 13 de las 25 historias de usuario definidas inicialmente. El trabajo se distribuyó entre los tres integrantes del equipo, utilizando ramas individuales y Pull Requests para integrar los cambios en `main`.
 
-| Historias | Trabajo realizado o abordado |
-| --- | --- |
-| **HU-01** | Registro y gestión de empresas (gimnasios). |
-| **HU-02** | Inicio de sesión y control de acceso con Spring Security. |
-| **HU-03** | Gestión de usuarios, roles y permisos por gimnasio. |
-| **HU-04** | Gestión de planes de membresía. |
-| **HU-05** | Registro de clientes y asignación de membresías. |
-| **HU-06** | Gestión de pagos de membresía, dentro del módulo administrativo. |
-| **HU-12 y HU-13** | Gestión de ejercicios/rutinas y asignación de rutinas a clientes. |
-| **HU-18 a HU-20** | Gestión de productos, inventario, proveedores y ventas. |
+### Integrante 1 — Base del sistema y gestión de usuarios
 
-**Estado del segundo avance:** todas las historias de usuario enumeradas en la tabla fueron implementadas y probadas satisfactoriamente por el equipo. Los módulos de administración, membresías, entrenamiento e inventario se encuentran funcionales y sus cambios fueron integrados en la rama `main` mediante Pull Requests. El proyecto puede continuar ampliándose con las historias previstas para etapas posteriores.
+| Historia | Funcionalidad |
+|---|---|
+| HU-01 | Registrar y gestionar empresas (gimnasios). |
+| HU-02 | Inicio de sesión y acceso según rol y empresa. |
+| HU-03 | Gestión de usuarios (entrenadores y clientes). |
+| HU-05 | Registro de clientes y asignación de membresías. |
+
+**Responsabilidades técnicas:** Configuración inicial del proyecto Spring Boot, autenticación y control de acceso, gestión de empresas y usuarios, CRUD de clientes y separación de datos por gimnasio.
+
+### Integrante 2 — Membresías y entrenamiento
+
+| Historia | Funcionalidad |
+|---|---|
+| HU-04 | Crear y gestionar planes de membresía. |
+| HU-06 | Registrar pagos de membresías. |
+| HU-12 | Registrar ejercicios y crear rutinas. |
+| HU-13 | Asignar rutinas a clientes. |
+| HU-15 | Permitir al cliente consultar su rutina. |
+
+**Responsabilidades técnicas:** CRUD de membresías, registro de pagos y actualización de vigencia, gestión de ejercicios y rutinas, asignación a clientes y vista de consulta de rutinas.
+
+### Integrante 3 — Inventario, ventas y notificaciones
+
+| Historia | Funcionalidad |
+|---|---|
+| HU-18 | Gestionar productos e inventario. |
+| HU-20 | Registrar ventas y descontar existencias. |
+| HU-22 | Notificar pagos pendientes y vencimientos. |
+| HU-23 | Notificar al cliente cuando se le asigne una rutina. |
+
+**Responsabilidades técnicas:** Gestión de productos e inventario, registro de ventas con actualización de existencias y notificaciones relacionadas con membresías y rutinas.
+
+### Resumen del segundo avance
+
+| Concepto | Resultado |
+|---|---|
+| Total de historias de usuario | 25 |
+| Historias implementadas | 13 |
+| Historias pendientes | 12 |
+| Porcentaje de historias implementadas | 52 % |
+| Estado de las funcionalidades del avance | Implementadas y funcionales |
+| Integración en GitHub | Completada en la rama `main` |
+
+Las 13 historias de usuario correspondientes al segundo avance fueron implementadas y probadas satisfactoriamente por el equipo. Los módulos se encuentran integrados y funcionales.
+
+Las historias restantes serán abordadas durante las siguientes etapas de desarrollo del proyecto.
