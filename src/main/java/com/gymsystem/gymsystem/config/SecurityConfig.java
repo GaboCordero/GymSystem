@@ -17,9 +17,10 @@ public class SecurityConfig {
                         .requestMatchers("/empresa/**").hasRole("SUPERADMIN")
                         .requestMatchers("/usuario/**").hasAnyRole("SUPERADMIN", "ADMIN")
                         .requestMatchers("/cliente/**").hasRole("ADMIN")
+                        .requestMatchers("/asistencia/**", "/dashboard/**").hasRole("ADMIN")
                         .requestMatchers("/plan/**", "/membresia/**", "/pago/**").hasRole("ADMIN")
                         .requestMatchers("/ejercicio/**", "/rutina/**", "/asignacion/**").hasRole("ENTRENADOR")
-                        .requestMatchers("/mi-rutina").hasRole("CLIENTE")
+                        .requestMatchers("/mi-rutina", "/mi-historial").hasRole("CLIENTE")
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form

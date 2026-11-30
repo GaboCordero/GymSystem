@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
-    <head th:replace="~{fragmentos/menu :: head('Ejercicios de la rutina')}"></head>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+    <head th:replace="~{fragmentos/menu :: head(#{texto.ejercicios.de.la.rutina})}"></head>
     <body class="bg-light">
 
         <nav th:replace="~{fragmentos/menu :: menuEntrenador}"></nav>
@@ -12,10 +12,10 @@
 
                 <div class="d-flex gap-2">
                     <a th:href="@{/asignacion/nuevo(idRutina=${rutina.idRutina})}"
-                       class="btn btn-outline-primary">
+                       class="btn btn-outline-primary" th:text="#{texto.asignar.a.cliente}">
                         Asignar a cliente
                     </a>
-                    <a th:href="@{/rutina/listado}" class="btn btn-outline-secondary">
+                    <a th:href="@{/rutina/listado}" class="btn btn-outline-secondary" th:text="#{texto.volver.a.rutinas}">
                         Volver a rutinas
                     </a>
                 </div>
@@ -27,27 +27,27 @@
 
             <div class="card shadow-sm mb-4">
                 <div class="card-body">
-                    <h5 class="card-title mb-3">Ejercicios</h5>
+                    <h5 class="card-title mb-3" th:text="#{texto.ejercicios}">Ejercicios</h5>
 
                     <div class="table-responsive">
                         <table class="table table-hover align-middle">
                             <thead>
                                 <tr>
                                     <th>#</th>
-                                    <th>Ejercicio</th>
-                                    <th>Grupo muscular</th>
-                                    <th>Series</th>
-                                    <th>Repeticiones</th>
-                                    <th>Descanso</th>
-                                    <th>Indicaciones</th>
-                                    <th>Acciones</th>
+                                    <th th:text="#{texto.ejercicio}">Ejercicio</th>
+                                    <th th:text="#{texto.grupo.muscular}">Grupo muscular</th>
+                                    <th th:text="#{texto.series}">Series</th>
+                                    <th th:text="#{texto.repeticiones}">Repeticiones</th>
+                                    <th th:text="#{texto.descanso}">Descanso</th>
+                                    <th th:text="#{texto.indicaciones}">Indicaciones</th>
+                                    <th th:text="#{texto.acciones}">Acciones</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr th:each="detalle : ${detalles}">
                                     <td th:text="${detalle.orden}"></td>
                                     <td th:text="${detalle.ejercicio.nombre}"></td>
-                                    <td th:text="${detalle.ejercicio.grupoMuscular}"></td>
+                                    <td th:text="${@textoIdioma.traducir(detalle.ejercicio.grupoMuscular)}"></td>
                                     <td th:text="${detalle.series}"></td>
                                     <td th:text="${detalle.repeticiones}"></td>
                                     <td th:text="${detalle.descansoSegundos != null} ? ${detalle.descansoSegundos + ' s'} : '-'"></td>
@@ -55,7 +55,7 @@
                                     <td>
                                         <form th:action="@{/rutina/ejercicio/quitar/{id}(id=${detalle.idRutinaEjercicio})}"
                                               method="post" class="d-inline">
-                                            <button type="submit" class="btn btn-outline-danger btn-sm">
+                                            <button type="submit" class="btn btn-outline-danger btn-sm" th:text="#{texto.quitar}">
                                                 Quitar
                                             </button>
                                         </form>
@@ -63,7 +63,7 @@
                                 </tr>
 
                                 <tr th:if="${#lists.isEmpty(detalles)}">
-                                    <td colspan="8" class="text-center text-muted">
+                                    <td colspan="8" class="text-center text-muted" th:text="#{texto.la.rutina.todavia.no.tiene.ejercicios}">
                                         La rutina todavía no tiene ejercicios.
                                     </td>
                                 </tr>
@@ -75,9 +75,9 @@
 
             <div class="card shadow-sm">
                 <div class="card-body">
-                    <h5 class="card-title mb-3">Agregar ejercicio</h5>
+                    <h5 class="card-title mb-3" th:text="#{texto.agregar.ejercicio}">Agregar ejercicio</h5>
 
-                    <div th:if="${#lists.isEmpty(ejercicios)}" class="alert alert-warning">
+                    <div th:if="${#lists.isEmpty(ejercicios)}" class="alert alert-warning" th:text="#{texto.no.hay.ejercicios.activos.primero.registre.ejercicios.en.el.catalogo}">
                         No hay ejercicios activos. Primero registre ejercicios en el catálogo.
                     </div>
 
@@ -87,44 +87,44 @@
 
                         <div class="row">
                             <div class="col-md-4 mb-3">
-                                <label class="form-label">Ejercicio *</label>
+                                <label class="form-label" th:text="#{texto.ejercicio.obligatorio}">Ejercicio *</label>
                                 <select name="idEjercicio" class="form-select" required>
-                                    <option value="">Seleccione</option>
+                                    <option value="" th:text="#{texto.seleccione}">Seleccione</option>
                                     <option th:each="ejercicio : ${ejercicios}"
                                             th:value="${ejercicio.idEjercicio}"
-                                            th:text="${ejercicio.nombre + ' (' + ejercicio.grupoMuscular + ')'}">
+                                            th:text="${ejercicio.nombre + ' (' + @textoIdioma.traducir(ejercicio.grupoMuscular) + ')'}">
                                     </option>
                                 </select>
                             </div>
 
                             <div class="col-md-2 mb-3">
-                                <label class="form-label">Series *</label>
+                                <label class="form-label" th:text="#{texto.series.obligatorio}">Series *</label>
                                 <input type="number" name="series" class="form-control"
                                        min="1" max="20" value="3" required>
                             </div>
 
                             <div class="col-md-3 mb-3">
-                                <label class="form-label">Repeticiones *</label>
+                                <label class="form-label" th:text="#{texto.repeticiones.obligatorio}">Repeticiones *</label>
                                 <input type="text" name="repeticiones" class="form-control"
-                                       maxlength="20" placeholder="12 o 10-12" required>
+                                       maxlength="20" placeholder="12 o 10-12" required th:placeholder="#{texto.12.o.10.12}">
                             </div>
 
                             <div class="col-md-3 mb-3">
-                                <label class="form-label">Descanso (segundos)</label>
+                                <label class="form-label" th:text="#{texto.descanso.segundos}">Descanso (segundos)</label>
                                 <input type="number" name="descansoSegundos" class="form-control"
                                        min="0" max="600" value="60">
                             </div>
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label">Indicaciones</label>
+                            <label class="form-label" th:text="#{texto.indicaciones}">Indicaciones</label>
                             <input type="text" name="indicaciones" class="form-control"
-                                   maxlength="255" placeholder="Técnica, peso sugerido, etc.">
+                                   maxlength="255" placeholder="Técnica, peso sugerido, etc." th:placeholder="#{texto.tecnica.peso.sugerido.etc}">
                         </div>
 
                         <div class="text-end">
                             <button type="submit" class="btn btn-primary"
-                                    th:disabled="${#lists.isEmpty(ejercicios)}">
+                                    th:disabled="${#lists.isEmpty(ejercicios)}" th:text="#{texto.agregar.a.la.rutina}">
                                 Agregar a la rutina
                             </button>
                         </div>

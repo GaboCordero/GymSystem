@@ -1,74 +1,243 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:lang="${#locale.language}">
 
     <head th:fragment="head(titulo)">
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title th:text="${titulo} + ' - GymSystem'">GymSystem</title>
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+              rel="stylesheet">
     </head>
 
     <body>
 
-        <nav th:fragment="menuAdmin" class="navbar navbar-expand-lg navbar-dark bg-dark">
-            <div class="container">
-                <a class="navbar-brand" th:href="@{/usuario/listado}">GymSystem</a>
+        <!-- SUPERADMIN -->
 
-                <div class="navbar-nav me-auto">
-                    <a class="nav-link" th:href="@{/usuario/listado}">Usuarios</a>
-                    <a class="nav-link" th:href="@{/cliente/listado}">Clientes</a>
-                    <a class="nav-link" th:href="@{/plan/listado}">Planes</a>
-                    <a class="nav-link" th:href="@{/membresia/listado}">Membresías</a>
-                    <a class="nav-link" th:href="@{/pago/listado}">Pagos</a>
+        <nav th:fragment="menuSuperAdmin"
+             class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+            <div class="container gap-2">
+
+                <a class="navbar-brand"
+                   th:href="@{/empresa/listado}">GymSystem</a>
+
+                <div class="navbar-nav flex-row flex-wrap gap-2 me-auto">
+
+                    <a class="nav-link" th:href="@{/empresa/listado}"
+                       th:text="#{texto.empresas}">Empresas</a>
+
+                    <a class="nav-link" th:href="@{/usuario/listado}"
+                       th:text="#{texto.usuarios}">Usuarios</a>
+
+                    <a class="nav-link" th:href="@{/producto/listado}"
+                       th:text="#{texto.productos}">Productos</a>
+
+                    <a class="nav-link" th:href="@{/venta/listado}"
+                       th:text="#{texto.ventas}">Ventas</a>
+
                 </div>
 
-                <form th:action="@{/logout}" method="post">
-                    <button type="submit" class="btn btn-outline-light btn-sm">
-                        Cerrar sesión
-                    </button>
-                </form>
+                <div th:replace="~{fragmentos/menu :: accionesMenu}"></div>
+
             </div>
         </nav>
 
-        <nav th:fragment="menuEntrenador" class="navbar navbar-expand-lg navbar-dark bg-dark">
-            <div class="container">
-                <a class="navbar-brand" th:href="@{/rutina/listado}">GymSystem</a>
+        <!-- ADMIN -->
 
-                <div class="navbar-nav me-auto">
-                    <a class="nav-link" th:href="@{/ejercicio/listado}">Ejercicios</a>
-                    <a class="nav-link" th:href="@{/rutina/listado}">Rutinas</a>
-                    <a class="nav-link" th:href="@{/asignacion/listado}">Asignaciones</a>
+        <nav th:fragment="menuAdmin"
+             class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+            <div class="container gap-2">
+
+                <a class="navbar-brand"
+                   th:href="@{/dashboard/listado}">GymSystem</a>
+
+                <div class="navbar-nav flex-row flex-wrap gap-2 me-auto">
+
+                    <a class="nav-link" th:href="@{/dashboard/listado}"
+                       th:text="#{texto.dashboard}">Dashboard</a>
+
+                    <a class="nav-link" th:href="@{/usuario/listado}"
+                       th:text="#{texto.usuarios}">Usuarios</a>
+
+                    <a class="nav-link" th:href="@{/cliente/listado}"
+                       th:text="#{texto.clientes}">Clientes</a>
+
+                    <a class="nav-link" th:href="@{/plan/listado}"
+                       th:text="#{texto.planes}">Planes</a>
+
+                    <a class="nav-link" th:href="@{/membresia/listado}"
+                       th:text="#{texto.membresias}">Membresías</a>
+
+                    <a class="nav-link" th:href="@{/pago/listado}"
+                       th:text="#{texto.pagos}">Pagos</a>
+
+                    <a class="nav-link" th:href="@{/asistencia/listado}"
+                       th:text="#{texto.asistencias}">Asistencias</a>
+
+                    <a class="nav-link" th:href="@{/producto/listado}"
+                       th:text="#{texto.productos}">Productos</a>
+
+                    <a class="nav-link" th:href="@{/venta/listado}"
+                       th:text="#{texto.ventas}">Ventas</a>
+
                 </div>
 
-                <form th:action="@{/logout}" method="post">
-                    <button type="submit" class="btn btn-outline-light btn-sm">
-                        Cerrar sesión
-                    </button>
-                </form>
+                <div th:replace="~{fragmentos/menu :: accionesMenu}"></div>
+
             </div>
         </nav>
 
-        <nav th:fragment="menuCliente" class="navbar navbar-expand-lg navbar-dark bg-dark">
-            <div class="container">
-                <a class="navbar-brand" th:href="@{/mi-rutina}">GymSystem</a>
+        <!-- ENTRENADOR -->
 
-                <div class="navbar-nav me-auto">
-                    <a class="nav-link" th:href="@{/mi-rutina}">Mi rutina</a>
-                    <a class="nav-link" th:href="@{/notificaciones}">Notificaciones</a>
+        <nav th:fragment="menuEntrenador"
+             class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+            <div class="container gap-2">
+
+                <a class="navbar-brand"
+                   th:href="@{/rutina/listado}">GymSystem</a>
+
+                <div class="navbar-nav flex-row flex-wrap gap-2 me-auto">
+
+                    <a class="nav-link" th:href="@{/ejercicio/listado}"
+                       th:text="#{texto.ejercicios}">Ejercicios</a>
+
+                    <a class="nav-link" th:href="@{/rutina/listado}"
+                       th:text="#{texto.rutinas}">Rutinas</a>
+
+                    <a class="nav-link" th:href="@{/asignacion/listado}"
+                       th:text="#{texto.asignaciones}">Asignaciones</a>
+
+                    <a class="nav-link" th:href="@{/asignacion/clientes}"
+                       th:text="#{texto.mis.clientes}">Mis clientes</a>
+
                 </div>
 
-                <form th:action="@{/logout}" method="post">
-                    <button type="submit" class="btn btn-outline-light btn-sm">
-                        Cerrar sesión
-                    </button>
-                </form>
+                <div th:replace="~{fragmentos/menu :: accionesMenu}"></div>
+
             </div>
         </nav>
 
-        <div th:fragment="mensajes">
-            <div th:if="${mensaje}" class="alert alert-success" th:text="${mensaje}"></div>
-            <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+        <!-- CLIENTE -->
+
+        <nav th:fragment="menuCliente"
+             class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+            <div class="container gap-2">
+
+                <a class="navbar-brand"
+                   th:href="@{/mi-rutina}">GymSystem</a>
+
+                <div class="navbar-nav flex-row flex-wrap gap-2 me-auto">
+
+                    <a class="nav-link" th:href="@{/mi-rutina}"
+                       th:text="#{texto.mi.rutina}">Mi rutina</a>
+
+                    <a class="nav-link" th:href="@{/notificaciones}"
+                       th:text="#{texto.notificaciones}">Notificaciones</a>
+
+                    <a class="nav-link" th:href="@{/mi-historial}"
+                       th:text="#{texto.mi.historial}">Mi historial</a>
+
+                </div>
+
+                <div th:replace="~{fragmentos/menu :: accionesMenu}"></div>
+
+            </div>
+        </nav>
+
+        <!-- Menú según rol -->
+
+    <th:block th:fragment="menuSegunRol">
+
+        <th:block th:switch="${rolMenu}">
+
+            <th:block th:case="'SUPERADMIN'">
+                <nav th:replace="~{fragmentos/menu :: menuSuperAdmin}"></nav>
+            </th:block>
+
+            <th:block th:case="'ADMIN'">
+                <nav th:replace="~{fragmentos/menu :: menuAdmin}"></nav>
+            </th:block>
+
+            <th:block th:case="'ENTRENADOR'">
+                <nav th:replace="~{fragmentos/menu :: menuEntrenador}"></nav>
+            </th:block>
+
+            <th:block th:case="'CLIENTE'">
+                <nav th:replace="~{fragmentos/menu :: menuCliente}"></nav>
+            </th:block>
+
+            <th:block th:case="*">
+                <nav class="navbar navbar-dark bg-dark">
+                    <div class="container">
+                        <a class="navbar-brand" th:href="@{/}">GymSystem</a>
+                        <div th:replace="~{fragmentos/menu :: accionesMenu}"></div>
+                    </div>
+                </nav>
+            </th:block>
+
+        </th:block>
+
+    </th:block>
+
+    <!-- Idioma y cierre de sesión -->
+
+    <div th:fragment="accionesMenu"
+         class="d-flex align-items-center gap-2 flex-shrink-0">
+
+        <div th:replace="~{fragmentos/menu :: idiomas}"></div>
+
+        <form th:action="@{/logout}" method="post" class="m-0">
+
+            <button type="submit"
+                    class="btn btn-outline-light btn-sm text-nowrap"
+                    th:text="#{texto.cerrar.sesion}">
+                Cerrar sesión
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Selector de idioma -->
+
+    <div th:fragment="idiomas">
+
+        <select class="form-select form-select-sm w-auto bg-dark text-light border-secondary"
+                data-bs-theme="dark"
+                th:attr="aria-label=#{texto.idioma}"
+                onchange="window.location.href = '?lang=' + this.value">
+
+            <option value="es"
+                    th:selected="${#locale.language == 'es'}">
+                Español
+            </option>
+
+            <option value="en"
+                    th:selected="${#locale.language == 'en'}">
+                English
+            </option>
+
+        </select>
+
+    </div>
+
+    <!-- Mensajes -->
+
+    <div th:fragment="mensajes">
+
+        <div th:if="${mensaje}" class="alert alert-success"
+             th:text="${@textoIdioma.traducir(mensaje)}">
         </div>
 
-    </body>
+        <div th:if="${error}" class="alert alert-danger"
+             th:text="${@textoIdioma.traducir(error)}">
+        </div>
+
+    </div>
+
+</body>
 </html>

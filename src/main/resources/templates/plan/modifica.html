@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
-    <head th:replace="~{fragmentos/menu :: head('Plan de membresía')}"></head>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+    <head th:replace="~{fragmentos/menu :: head(#{texto.plan.de.membresia})}"></head>
     <body class="bg-light">
 
         <nav th:replace="~{fragmentos/menu :: menuAdmin}"></nav>
@@ -11,7 +11,7 @@
                 <div class="card-body p-4">
 
                     <h3 class="mb-3"
-                        th:text="${plan.idPlan == null} ? 'Registrar plan de membresía' : 'Editar plan de membresía'">
+                        th:text="${plan.idPlan == null} ? #{texto.registrar.plan.de.membresia} : #{texto.editar.plan.de.membresia}">
                     </h3>
 
                     <div th:replace="~{fragmentos/menu :: mensajes}"></div>
@@ -21,37 +21,37 @@
                         <input type="hidden" th:field="*{idPlan}">
 
                         <div class="mb-3">
-                            <label class="form-label">Nombre *</label>
+                            <label class="form-label" th:text="#{texto.nombre.obligatorio}">Nombre *</label>
                             <input type="text" th:field="*{nombre}" class="form-control"
                                    maxlength="50" required>
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label">Descripción</label>
+                            <label class="form-label" th:text="#{texto.descripcion}">Descripción</label>
                             <textarea th:field="*{descripcion}" class="form-control"
                                       rows="3" maxlength="255"></textarea>
                         </div>
 
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Duración (días) *</label>
+                                <label class="form-label" th:text="#{texto.duracion.dias.obligatorio}">Duración (días) *</label>
                                 <input type="number" th:field="*{duracionDias}" class="form-control"
                                        min="1" max="3650" required>
-                                <div class="form-text">Ejemplo: 30 para un plan mensual.</div>
+                                <div class="form-text" th:text="#{texto.ejemplo.30.para.un.plan.mensual}">Ejemplo: 30 para un plan mensual.</div>
                             </div>
 
                             <div class="col-md-6 mb-4">
-                                <label class="form-label">Precio (₡) *</label>
+                                <label class="form-label" th:text="#{texto.precio.colones.obligatorio}">Precio (₡) *</label>
                                 <input type="number" th:field="*{precio}" class="form-control"
                                        min="0.01" step="0.01" required>
                             </div>
                         </div>
 
                         <div class="d-flex justify-content-end gap-2">
-                            <a th:href="@{/plan/listado}" class="btn btn-secondary">
+                            <a th:href="@{/plan/listado}" class="btn btn-secondary" th:text="#{texto.cancelar}">
                                 Cancelar
                             </a>
-                            <button type="submit" class="btn btn-primary">
+                            <button type="submit" class="btn btn-primary" th:text="#{texto.guardar}">
                                 Guardar
                             </button>
                         </div>

@@ -1,46 +1,26 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
-    <head th:replace="~{fragmentos/menu :: head('Productos')}"></head>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+    <head th:replace="~{fragmentos/menu :: head(#{texto.productos})}"></head>
     <body class="bg-light">
 
-        <nav class="navbar navbar-dark bg-dark">
-            <div class="container">
-                <a class="navbar-brand" th:href="@{/producto/listado}">GymSystem</a>
-                <form th:action="@{/logout}" method="post">
-                    <button type="submit" class="btn btn-outline-light btn-sm">
-                        Cerrar sesión
-                    </button>
-                </form>
-            </div>
-        </nav>
+        <nav th:replace="~{fragmentos/menu :: menuSegunRol}"></nav>
 
         <main class="container py-5">
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <h2 class="mb-0">Gestión de Productos e Inventario</h2>
+                <h2 class="mb-0" th:text="#{texto.gestion.de.productos.e.inventario}">Gestión de Productos e Inventario</h2>
 
                 <div class="d-flex gap-2">
-                    <a th:href="@{/producto/nuevo}" class="btn btn-primary">
+                    <a th:href="@{/producto/nuevo}" class="btn btn-primary" th:text="#{texto.registrar.producto}">
                         Registrar producto
-                    </a>
-
-                    <a th:href="@{/venta/listado}" class="btn btn-outline-primary">Gestión de ventas</a>
-                    
-                    <a th:href="@{/usuario/listado}" class="btn btn-outline-primary">
-                        Gestión de usuarios
-                    </a>
-
-                    <a th:href="@{/empresa/listado}"
-                       class="btn btn-outline-primary">
-                        Gestión de empresas
                     </a>
                 </div>
             </div>
 
             <div th:if="${mensaje}" class="alert alert-success"
-                 th:text="${mensaje}"></div>
+                 th:text="${@textoIdioma.traducir(mensaje)}"></div>
 
             <div th:if="${error}" class="alert alert-danger"
-                 th:text="${error}"></div>
+                 th:text="${@textoIdioma.traducir(error)}"></div>
 
             <div class="card shadow-sm">
                 <div class="card-body">
@@ -49,12 +29,12 @@
                             <thead>
                                 <tr>
                                     <th>ID</th>
-                                    <th>Nombre</th>
-                                    <th>Descripción</th>
-                                    <th>Precio</th>
-                                    <th>Existencias</th>
-                                    <th>Estado</th>
-                                    <th>Acciones</th>
+                                    <th th:text="#{texto.nombre}">Nombre</th>
+                                    <th th:text="#{texto.descripcion}">Descripción</th>
+                                    <th th:text="#{texto.precio}">Precio</th>
+                                    <th th:text="#{texto.existencias}">Existencias</th>
+                                    <th th:text="#{texto.estado}">Estado</th>
+                                    <th th:text="#{texto.acciones}">Acciones</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -65,23 +45,23 @@
                                     <td th:text="${p.precio}">0.00</td>
                                     <td th:text="${p.existencias}">0</td>
                                     <td>
-                                        <span th:if="${p.activo}" class="badge bg-success">Activo</span>
-                                        <span th:unless="${p.activo}" class="badge bg-secondary">Inactivo</span>
+                                        <span th:if="${p.activo}" class="badge bg-success" th:text="#{texto.activo}">Activo</span>
+                                        <span th:unless="${p.activo}" class="badge bg-secondary" th:text="#{texto.inactivo}">Inactivo</span>
                                     </td>
                                     <td>
                                         <a th:href="@{/producto/modificar/{id}(id=${p.id_producto})}" 
-                                           class="btn btn-outline-primary btn-sm">
+                                           class="btn btn-outline-primary btn-sm" th:text="#{texto.editar}">
                                             Editar
                                         </a>
                                         <a th:href="@{/producto/estado/{id}(id=${p.id_producto})}" 
                                            class="btn btn-sm"
                                            th:classappend="${p.activo} ? 'btn-outline-danger' : 'btn-outline-success'"
-                                           th:text="${p.activo} ? 'Desactivar' : 'Activar'">
+                                           th:text="${p.activo} ? #{texto.desactivar} : #{texto.activar}">
                                         </a>
                                     </td>
                                 </tr>
                                 <tr th:if="${#lists.isEmpty(productos)}">
-                                    <td colspan="7" class="text-center text-muted py-4">No hay productos registrados.</td>
+                                    <td colspan="7" class="text-center text-muted py-4" th:text="#{texto.no.hay.productos.registrados}">No hay productos registrados.</td>
                                 </tr>
                             </tbody>
                         </table>

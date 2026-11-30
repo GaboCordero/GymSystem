@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
-    <head th:replace="~{fragmentos/menu :: head('Rutinas')}"></head>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+    <head th:replace="~{fragmentos/menu :: head(#{texto.rutinas})}"></head>
     <body class="bg-light">
 
         <nav th:replace="~{fragmentos/menu :: menuEntrenador}"></nav>
@@ -8,15 +8,13 @@
         <main class="container py-5">
 
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <h2 class="mb-0">Rutinas de entrenamiento</h2>
+                <h2 class="mb-0" th:text="#{texto.rutinas.de.entrenamiento}">Rutinas de entrenamiento</h2>
 
                 <div class="d-flex gap-2">
-                    <a th:href="@{/rutina/nuevo}" class="btn btn-primary">
+                    <a th:href="@{/rutina/nuevo}" class="btn btn-primary" th:text="#{texto.crear.rutina}">
                         Crear rutina
                     </a>
-                    <a th:href="@{/asignacion/nuevo}" class="btn btn-outline-primary">
-                        Asignar rutina a cliente
-                    </a>
+    
                 </div>
             </div>
 
@@ -28,11 +26,11 @@
                         <table class="table table-hover align-middle">
                             <thead>
                                 <tr>
-                                    <th>Nombre</th>
-                                    <th>Objetivo</th>
-                                    <th>Descripción</th>
-                                    <th>Estado</th>
-                                    <th>Acciones</th>
+                                    <th th:text="#{texto.nombre}">Nombre</th>
+                                    <th th:text="#{texto.objetivo}">Objetivo</th>
+                                    <th th:text="#{texto.descripcion}">Descripción</th>
+                                    <th th:text="#{texto.estado}">Estado</th>
+                                    <th th:text="#{texto.acciones}">Acciones</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -41,17 +39,17 @@
                                     <td th:text="${rutina.objetivo}"></td>
                                     <td th:text="${rutina.descripcion}"></td>
                                     <td>
-                                        <span th:if="${rutina.activo}" class="badge bg-success">Activa</span>
-                                        <span th:unless="${rutina.activo}" class="badge bg-secondary">Inactiva</span>
+                                        <span th:if="${rutina.activo}" class="badge bg-success" th:text="#{texto.activa}">Activa</span>
+                                        <span th:unless="${rutina.activo}" class="badge bg-secondary" th:text="#{texto.inactiva}">Inactiva</span>
                                     </td>
                                     <td>
                                         <a th:href="@{/rutina/detalle/{id}(id=${rutina.idRutina})}"
-                                           class="btn btn-outline-primary btn-sm">
+                                           class="btn btn-outline-primary btn-sm" th:text="#{texto.ejercicios}">
                                             Ejercicios
                                         </a>
 
                                         <a th:href="@{/rutina/modificar/{id}(id=${rutina.idRutina})}"
-                                           class="btn btn-outline-secondary btn-sm">
+                                           class="btn btn-outline-secondary btn-sm" th:text="#{texto.editar}">
                                             Editar
                                         </a>
 
@@ -59,14 +57,14 @@
                                               method="post" class="d-inline">
                                             <button type="submit" class="btn btn-sm"
                                                     th:classappend="${rutina.activo} ? 'btn-outline-danger' : 'btn-outline-success'"
-                                                    th:text="${rutina.activo} ? 'Desactivar' : 'Activar'">
+                                                    th:text="${rutina.activo} ? #{texto.desactivar} : #{texto.activar}">
                                             </button>
                                         </form>
                                     </td>
                                 </tr>
 
                                 <tr th:if="${#lists.isEmpty(rutinas)}">
-                                    <td colspan="5" class="text-center text-muted">
+                                    <td colspan="5" class="text-center text-muted" th:text="#{texto.no.hay.rutinas.registradas}">
                                         No hay rutinas registradas.
                                     </td>
                                 </tr>

@@ -21,7 +21,7 @@ public class InicioController {
         }
 
         if (admin) {
-            return "redirect:/usuario/listado";
+            return "redirect:/dashboard/listado";
         }
 
         boolean entrenador = authentication.getAuthorities().stream()

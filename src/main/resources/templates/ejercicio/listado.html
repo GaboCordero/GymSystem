@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
-    <head th:replace="~{fragmentos/menu :: head('Ejercicios')}"></head>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+    <head th:replace="~{fragmentos/menu :: head(#{texto.ejercicios})}"></head>
     <body class="bg-light">
 
         <nav th:replace="~{fragmentos/menu :: menuEntrenador}"></nav>
@@ -8,9 +8,9 @@
         <main class="container py-5">
 
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <h2 class="mb-0">Catálogo de ejercicios</h2>
+                <h2 class="mb-0" th:text="#{texto.catalogo.de.ejercicios}">Catálogo de ejercicios</h2>
 
-                <a th:href="@{/ejercicio/nuevo}" class="btn btn-primary">
+                <a th:href="@{/ejercicio/nuevo}" class="btn btn-primary" th:text="#{texto.registrar.ejercicio}">
                     Registrar ejercicio
                 </a>
             </div>
@@ -23,25 +23,25 @@
                         <table class="table table-hover align-middle">
                             <thead>
                                 <tr>
-                                    <th>Nombre</th>
-                                    <th>Grupo muscular</th>
-                                    <th>Descripción</th>
-                                    <th>Estado</th>
-                                    <th>Acciones</th>
+                                    <th th:text="#{texto.nombre}">Nombre</th>
+                                    <th th:text="#{texto.grupo.muscular}">Grupo muscular</th>
+                                    <th th:text="#{texto.descripcion}">Descripción</th>
+                                    <th th:text="#{texto.estado}">Estado</th>
+                                    <th th:text="#{texto.acciones}">Acciones</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr th:each="ejercicio : ${ejercicios}">
                                     <td th:text="${ejercicio.nombre}"></td>
-                                    <td th:text="${ejercicio.grupoMuscular}"></td>
+                                    <td th:text="${@textoIdioma.traducir(ejercicio.grupoMuscular)}"></td>
                                     <td th:text="${ejercicio.descripcion}"></td>
                                     <td>
-                                        <span th:if="${ejercicio.activo}" class="badge bg-success">Activo</span>
-                                        <span th:unless="${ejercicio.activo}" class="badge bg-secondary">Inactivo</span>
+                                        <span th:if="${ejercicio.activo}" class="badge bg-success" th:text="#{texto.activo}">Activo</span>
+                                        <span th:unless="${ejercicio.activo}" class="badge bg-secondary" th:text="#{texto.inactivo}">Inactivo</span>
                                     </td>
                                     <td>
                                         <a th:href="@{/ejercicio/modificar/{id}(id=${ejercicio.idEjercicio})}"
-                                           class="btn btn-outline-primary btn-sm">
+                                           class="btn btn-outline-primary btn-sm" th:text="#{texto.editar}">
                                             Editar
                                         </a>
 
@@ -49,14 +49,14 @@
                                               method="post" class="d-inline">
                                             <button type="submit" class="btn btn-sm"
                                                     th:classappend="${ejercicio.activo} ? 'btn-outline-danger' : 'btn-outline-success'"
-                                                    th:text="${ejercicio.activo} ? 'Desactivar' : 'Activar'">
+                                                    th:text="${ejercicio.activo} ? #{texto.desactivar} : #{texto.activar}">
                                             </button>
                                         </form>
                                     </td>
                                 </tr>
 
                                 <tr th:if="${#lists.isEmpty(ejercicios)}">
-                                    <td colspan="5" class="text-center text-muted">
+                                    <td colspan="5" class="text-center text-muted" th:text="#{texto.no.hay.ejercicios.registrados}">
                                         No hay ejercicios registrados.
                                     </td>
                                 </tr>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
-    <head th:replace="~{fragmentos/menu :: head('Ejercicio')}"></head>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+    <head th:replace="~{fragmentos/menu :: head(#{texto.ejercicio})}"></head>
     <body class="bg-light">
 
         <nav th:replace="~{fragmentos/menu :: menuEntrenador}"></nav>
@@ -11,7 +11,7 @@
                 <div class="card-body p-4">
 
                     <h3 class="mb-3"
-                        th:text="${ejercicio.idEjercicio == null} ? 'Registrar ejercicio' : 'Editar ejercicio'">
+                        th:text="${ejercicio.idEjercicio == null} ? #{texto.registrar.ejercicio} : #{texto.editar.ejercicio}">
                     </h3>
 
                     <div th:replace="~{fragmentos/menu :: mensajes}"></div>
@@ -21,37 +21,37 @@
                         <input type="hidden" th:field="*{idEjercicio}">
 
                         <div class="mb-3">
-                            <label class="form-label">Nombre *</label>
+                            <label class="form-label" th:text="#{texto.nombre.obligatorio}">Nombre *</label>
                             <input type="text" th:field="*{nombre}" class="form-control"
                                    maxlength="100" required>
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label">Grupo muscular *</label>
+                            <label class="form-label" th:text="#{texto.grupo.muscular.obligatorio}">Grupo muscular *</label>
                             <input type="text" th:field="*{grupoMuscular}" class="form-control"
                                    maxlength="50" list="gruposMusculares" required>
                             <datalist id="gruposMusculares">
-                                <option value="Pecho"></option>
-                                <option value="Espalda"></option>
-                                <option value="Piernas"></option>
-                                <option value="Hombros"></option>
-                                <option value="Brazos"></option>
-                                <option value="Abdomen"></option>
-                                <option value="Cardio"></option>
+                                <option value="Pecho" th:text="#{texto.pecho}"></option>
+                                <option value="Espalda" th:text="#{texto.espalda}"></option>
+                                <option value="Piernas" th:text="#{texto.piernas}"></option>
+                                <option value="Hombros" th:text="#{texto.hombros}"></option>
+                                <option value="Brazos" th:text="#{texto.brazos}"></option>
+                                <option value="Abdomen" th:text="#{texto.abdomen}"></option>
+                                <option value="Cardio" th:text="#{texto.cardio}"></option>
                             </datalist>
                         </div>
 
                         <div class="mb-4">
-                            <label class="form-label">Descripción</label>
+                            <label class="form-label" th:text="#{texto.descripcion}">Descripción</label>
                             <textarea th:field="*{descripcion}" class="form-control"
                                       rows="3" maxlength="255"></textarea>
                         </div>
 
                         <div class="d-flex justify-content-end gap-2">
-                            <a th:href="@{/ejercicio/listado}" class="btn btn-secondary">
+                            <a th:href="@{/ejercicio/listado}" class="btn btn-secondary" th:text="#{texto.cancelar}">
                                 Cancelar
                             </a>
-                            <button type="submit" class="btn btn-primary">
+                            <button type="submit" class="btn btn-primary" th:text="#{texto.guardar}">
                                 Guardar
                             </button>
                         </div>

@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
-    <head th:replace="~{fragmentos/menu :: head('Mi rutina')}"></head>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+    <head th:replace="~{fragmentos/menu :: head(#{texto.mi.rutina})}"></head>
     <body class="bg-light">
 
         <nav th:replace="~{fragmentos/menu :: menuCliente}"></nav>
 
         <main class="container py-5">
 
-            <h2 class="mb-4">Mi rutina de entrenamiento</h2>
+            <h2 class="mb-4" th:text="#{texto.mi.rutina.de.entrenamiento}">Mi rutina de entrenamiento</h2>
 
-            <div th:if="${asignacion == null}" class="alert alert-info">
+            <div th:if="${asignacion == null}" class="alert alert-info" th:text="#{texto.todavia.no.tiene.una.rutina.asignada.consulte.con.su.entrenador}">
                 Todavía no tiene una rutina asignada. Consulte con su entrenador.
             </div>
 
@@ -20,7 +20,7 @@
                         <h4 class="card-title" th:text="${asignacion.rutina.nombre}"></h4>
 
                         <p class="mb-1" th:if="${not #strings.isEmpty(asignacion.rutina.objetivo)}">
-                            <strong>Objetivo:</strong>
+                            <strong th:text="#{texto.objetivo.etiqueta}">Objetivo:</strong>
                             <span th:text="${asignacion.rutina.objetivo}"></span>
                         </p>
 
@@ -28,14 +28,14 @@
                            th:text="${asignacion.rutina.descripcion}"></p>
 
                         <p class="mb-1">
-                            <strong>Asignada por:</strong>
+                            <strong th:text="#{texto.asignada.por.etiqueta}">Asignada por:</strong>
                             <span th:text="${asignacion.entrenador.nombre + ' ' + asignacion.entrenador.apellidos}"></span>
-                            el
+                            <th:block th:text="#{texto.el}">el</th:block>
                             <span th:text="${#temporals.format(asignacion.fechaAsignacion, 'dd/MM/yyyy')}"></span>
                         </p>
 
                         <div th:if="${not #strings.isEmpty(asignacion.observaciones)}" class="alert alert-light border mt-3 mb-0">
-                            <strong>Indicaciones del entrenador:</strong>
+                            <strong th:text="#{texto.indicaciones.del.entrenador.etiqueta}">Indicaciones del entrenador:</strong>
                             <span th:text="${asignacion.observaciones}"></span>
                         </div>
                     </div>
@@ -43,19 +43,19 @@
 
                 <div class="card shadow-sm">
                     <div class="card-body">
-                        <h5 class="card-title mb-3">Ejercicios</h5>
+                        <h5 class="card-title mb-3" th:text="#{texto.ejercicios}">Ejercicios</h5>
 
                         <div class="table-responsive">
                             <table class="table table-hover align-middle">
                                 <thead>
                                     <tr>
                                         <th>#</th>
-                                        <th>Ejercicio</th>
-                                        <th>Grupo muscular</th>
-                                        <th>Series</th>
-                                        <th>Repeticiones</th>
-                                        <th>Descanso</th>
-                                        <th>Indicaciones</th>
+                                        <th th:text="#{texto.ejercicio}">Ejercicio</th>
+                                        <th th:text="#{texto.grupo.muscular}">Grupo muscular</th>
+                                        <th th:text="#{texto.series}">Series</th>
+                                        <th th:text="#{texto.repeticiones}">Repeticiones</th>
+                                        <th th:text="#{texto.descanso}">Descanso</th>
+                                        <th th:text="#{texto.indicaciones}">Indicaciones</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -66,7 +66,7 @@
                                             <div class="small text-muted"
                                                  th:text="${detalle.ejercicio.descripcion}"></div>
                                         </td>
-                                        <td th:text="${detalle.ejercicio.grupoMuscular}"></td>
+                                        <td th:text="${@textoIdioma.traducir(detalle.ejercicio.grupoMuscular)}"></td>
                                         <td th:text="${detalle.series}"></td>
                                         <td th:text="${detalle.repeticiones}"></td>
                                         <td th:text="${detalle.descansoSegundos != null} ? ${detalle.descansoSegundos + ' s'} : '-'"></td>

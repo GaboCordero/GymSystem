@@ -9,4 +9,8 @@ public interface ClienteRepository extends JpaRepository<Cliente, Integer> {
     boolean existsByUsuario_IdUsuario(Integer idUsuario);
 
     List<Cliente> findByUsuario_Empresa_IdEmpresa(Integer idEmpresa);
+
+    long countByUsuario_Empresa_IdEmpresa(Integer idEmpresa);
+
+    long countByUsuario_Empresa_IdEmpresaAndUsuario_ActivoTrue(Integer idEmpresa);
 }

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
-    <head th:replace="~{fragmentos/menu :: head('Membresías')}"></head>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+    <head th:replace="~{fragmentos/menu :: head(#{texto.membresias})}"></head>
     <body class="bg-light">
 
         <nav th:replace="~{fragmentos/menu :: menuAdmin}"></nav>
@@ -8,9 +8,9 @@
         <main class="container py-5">
 
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <h2 class="mb-0">Membresías de clientes</h2>
+                <h2 class="mb-0" th:text="#{texto.membresias.de.clientes}">Membresías de clientes</h2>
 
-                <a th:href="@{/membresia/nuevo}" class="btn btn-primary">
+                <a th:href="@{/membresia/nuevo}" class="btn btn-primary" th:text="#{texto.asignar.membresia}">
                     Asignar membresía
                 </a>
             </div>
@@ -23,13 +23,13 @@
                         <table class="table table-hover align-middle">
                             <thead>
                                 <tr>
-                                    <th>Cliente</th>
-                                    <th>Plan</th>
-                                    <th>Inicio</th>
-                                    <th>Fin</th>
-                                    <th>Precio</th>
-                                    <th>Estado</th>
-                                    <th>Acciones</th>
+                                    <th th:text="#{texto.cliente}">Cliente</th>
+                                    <th th:text="#{texto.plan}">Plan</th>
+                                    <th th:text="#{texto.inicio}">Inicio</th>
+                                    <th th:text="#{texto.fin}">Fin</th>
+                                    <th th:text="#{texto.precio}">Precio</th>
+                                    <th th:text="#{texto.estado}">Estado</th>
+                                    <th th:text="#{texto.acciones}">Acciones</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -42,19 +42,19 @@
                                     <td>
                                         <span class="badge"
                                               th:classappend="${membresia.estado == 'ACTIVA'} ? 'bg-success' : (${membresia.estado == 'PENDIENTE'} ? 'bg-warning text-dark' : 'bg-secondary')"
-                                              th:text="${membresia.estado}">
+                                              th:text="${@textoIdioma.traducir(membresia.estado)}">
                                         </span>
                                     </td>
                                     <td>
                                         <a th:href="@{/membresia/detalle/{id}(id=${membresia.idMembresia})}"
-                                           class="btn btn-outline-primary btn-sm">
+                                           class="btn btn-outline-primary btn-sm" th:text="#{texto.ver.pagos}">
                                             Ver pagos
                                         </a>
                                     </td>
                                 </tr>
 
                                 <tr th:if="${#lists.isEmpty(membresias)}">
-                                    <td colspan="7" class="text-center text-muted">
+                                    <td colspan="7" class="text-center text-muted" th:text="#{texto.no.hay.membresias.registradas}">
                                         No hay membresías registradas.
                                     </td>
                                 </tr>
