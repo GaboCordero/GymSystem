@@ -9,4 +9,6 @@ public interface AsistenciaRepository extends JpaRepository<Asistencia, Integer>
     List<Asistencia> findByCliente_Usuario_Empresa_IdEmpresaOrderByFechaAsistenciaDesc(
             Integer idEmpresa);
 
+    List<Asistencia> findByCliente_Usuario_IdUsuarioAndCliente_Usuario_Empresa_IdEmpresaOrderByFechaAsistenciaDesc(
+            Integer idUsuario, Integer idEmpresa);
 }

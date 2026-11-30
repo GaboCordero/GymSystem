@@ -12,8 +12,12 @@ public interface PagoRepository extends JpaRepository<Pago, Integer> {
     List<Pago> findByMembresia_IdMembresiaOrderByFechaPagoDesc(Integer idMembresia);
 
     List<Pago> findByMembresia_Cliente_Usuario_Empresa_IdEmpresaOrderByFechaPagoDesc(Integer idEmpresa);
+    
 
     @Query("SELECT SUM(p.monto) FROM Pago p "
             + "WHERE p.membresia.idMembresia = :idMembresia")
     BigDecimal sumarPagos(@Param("idMembresia") Integer idMembresia);
+    
+    List<Pago> findByMembresia_Cliente_Usuario_IdUsuarioAndMembresia_Plan_Empresa_IdEmpresaOrderByFechaPagoDesc(
+        Integer idUsuario, Integer idEmpresa);
 }

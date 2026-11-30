@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+    <head th:replace="~{fragmentos/menu :: head('Mi historial')}"></head>
+
+    <body class="bg-light">
+
+        <nav th:replace="~{fragmentos/menu :: menuCliente}"></nav>
+
+        <main class="container py-5">
+
+            <h2 class="mb-4">Mi historial</h2>
+
+            <div class="row mb-4">
+
+                <div class="col-md-6 mb-3">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+
+                            <h6 class="text-muted">
+                                Total pagado en membresías
+                            </h6>
+
+                            <h2 class="text-success mb-0"
+                                th:text="${'₡' + #numbers.formatDecimal(totalPagado, 1, 'COMMA', 2, 'POINT')}">
+                            </h2>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+
+                            <h6 class="text-muted">
+                                Total de asistencias
+                            </h6>
+
+                            <h2 class="text-primary mb-0"
+                                th:text="${totalAsistencias}">
+                            </h2>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+
+                    <h5 class="card-title mb-3">Historial de pagos</h5>
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover align-middle">
+
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Plan</th>
+                                    <th>Monto</th>
+                                    <th>Método</th>
+                                    <th>Referencia</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr th:each="pago : ${pagos}">
+
+                                    <td th:text="${#temporals.format(pago.fechaPago, 'dd/MM/yyyy HH:mm')}"></td>
+
+                                    <td th:text="${pago.membresia.plan.nombre}"></td>
+
+                                    <td th:text="${'₡' + #numbers.formatDecimal(pago.monto, 1, 'COMMA', 2, 'POINT')}"></td>
+
+                                    <td th:text="${pago.metodoPago}"></td>
+
+                                    <td th:text="${pago.referencia != null ? pago.referencia : '-'}"></td>
+
+                                </tr>
+
+                                <tr th:if="${#lists.isEmpty(pagos)}">
+
+                                    <td colspan="5" class="text-center text-muted">
+                                        No tiene pagos registrados.
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+
+                    <h5 class="card-title mb-3">
+                        Historial de asistencias
+                    </h5>
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover align-middle">
+
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Hora de ingreso</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr th:each="asistencia : ${asistencias}">
+
+                                    <td th:text="${#temporals.format(asistencia.fechaAsistencia, 'dd/MM/yyyy')}"></td>
+
+                                    <td th:text="${#temporals.format(asistencia.fechaAsistencia, 'HH:mm')}"></td>
+
+                                </tr>
+
+                                <tr th:if="${#lists.isEmpty(asistencias)}">
+
+                                    <td colspan="2" class="text-center text-muted">
+                                        No tiene asistencias registradas.
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+    </body>
+</html>

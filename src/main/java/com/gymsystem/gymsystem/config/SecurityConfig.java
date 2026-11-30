@@ -20,7 +20,7 @@ public class SecurityConfig {
                         .requestMatchers("/asistencia/**").hasRole("ADMIN")
                         .requestMatchers("/plan/**", "/membresia/**", "/pago/**").hasRole("ADMIN")
                         .requestMatchers("/ejercicio/**", "/rutina/**", "/asignacion/**").hasRole("ENTRENADOR")
-                        .requestMatchers("/mi-rutina").hasRole("CLIENTE")
+                        .requestMatchers("/mi-rutina", "/mi-historial").hasRole("CLIENTE")
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
