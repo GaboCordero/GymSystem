@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{fragmentos/menu :: head('Asistencias')}"></head>
+
+    <body class="bg-light">
+
+        <nav th:replace="~{fragmentos/menu :: menuAdmin}"></nav>
+
+        <main class="container py-5">
+
+            <h2 class="mb-4">Registro de asistencias</h2>
+
+            <div th:replace="~{fragmentos/menu :: mensajes}"></div>
+
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+
+                    <h5 class="card-title mb-3">Registrar asistencia</h5>
+
+                    <form th:action="@{/asistencia/guardar}" method="post">
+
+                        <div class="row align-items-end">
+
+                            <div class="col-md-8 mb-3">
+                                <label for="idCliente" class="form-label">
+                                    Cliente
+                                </label>
+
+                                <select id="idCliente" name="idCliente"
+                                        class="form-select" required>
+
+                                    <option value="">Seleccione un cliente</option>
+
+                                    <option th:each="cliente : ${clientes}"
+                                            th:value="${cliente.idCliente}"
+                                            th:text="${cliente.usuario.nombre + ' ' + cliente.usuario.apellidos + ' (' + cliente.usuario.username + ')'}">
+                                    </option>
+
+                                </select>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <button type="submit" class="btn btn-primary w-100"
+                                        th:disabled="${#lists.isEmpty(clientes)}">
+                                    Registrar asistencia
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+
+                    <h5 class="card-title mb-3">Historial de asistencias</h5>
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover align-middle">
+
+                            <thead>
+                                <tr>
+                                    <th>Cliente</th>
+                                    <th>Fecha</th>
+                                    <th>Hora</th>
+                                    <th>Registrado por</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr th:each="asistencia : ${asistencias}">
+
+                                    <td th:text="${asistencia.cliente.usuario.nombre + ' ' + asistencia.cliente.usuario.apellidos}"></td>
+
+                                    <td th:text="${#temporals.format(asistencia.fechaAsistencia, 'dd/MM/yyyy')}"></td>
+
+                                    <td th:text="${#temporals.format(asistencia.fechaAsistencia, 'HH:mm')}"></td>
+
+                                    <td th:text="${asistencia.usuarioRegistro.nombre + ' ' + asistencia.usuarioRegistro.apellidos}"></td>
+
+                                </tr>
+
+                                <tr th:if="${#lists.isEmpty(asistencias)}">
+                                    <td colspan="4" class="text-center text-muted">
+                                        No hay asistencias registradas.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+
+    </body>
+</html>

@@ -232,3 +232,17 @@ CREATE TABLE IF NOT EXISTS notificacion (
     fecha DATETIME NOT NULL,
     leida BOOLEAN DEFAULT FALSE
 );
+
+CREATE TABLE IF NOT EXISTS asistencia (
+    id_asistencia INT NOT NULL AUTO_INCREMENT,
+    id_cliente INT NOT NULL,
+    id_usuario_registro INT NOT NULL,
+    fecha_asistencia DATETIME NOT NULL,
+    PRIMARY KEY (id_asistencia),
+    CONSTRAINT fk_asistencia_cliente
+        FOREIGN KEY (id_cliente)
+        REFERENCES cliente(id_cliente),
+    CONSTRAINT fk_asistencia_usuario
+        FOREIGN KEY (id_usuario_registro)
+        REFERENCES usuario(id_usuario)
+) ENGINE=InnoDB;

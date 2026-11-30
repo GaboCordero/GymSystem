@@ -17,6 +17,7 @@ public class SecurityConfig {
                         .requestMatchers("/empresa/**").hasRole("SUPERADMIN")
                         .requestMatchers("/usuario/**").hasAnyRole("SUPERADMIN", "ADMIN")
                         .requestMatchers("/cliente/**").hasRole("ADMIN")
+                        .requestMatchers("/asistencia/**").hasRole("ADMIN")
                         .requestMatchers("/plan/**", "/membresia/**", "/pago/**").hasRole("ADMIN")
                         .requestMatchers("/ejercicio/**", "/rutina/**", "/asignacion/**").hasRole("ENTRENADOR")
                         .requestMatchers("/mi-rutina").hasRole("CLIENTE")
