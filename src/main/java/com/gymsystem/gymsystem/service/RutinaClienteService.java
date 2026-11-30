@@ -38,6 +38,17 @@ public class RutinaClienteService {
     }
 
     @Transactional(readOnly = true)
+    public List<RutinaCliente> getClientesAsignados(String usernameActual) {
+
+        Usuario entrenador = sesionService.obtenerUsuario(
+                usernameActual, "ENTRENADOR");
+
+        return rutinaClienteRepository.findClientesAsignados(
+                entrenador.getIdUsuario(),
+                entrenador.getEmpresa().getIdEmpresa());
+    }
+
+    @Transactional(readOnly = true)
     public List<Cliente> getClientesDisponibles(String usernameActual) {
         Usuario entrenador = sesionService.obtenerUsuario(usernameActual, "ENTRENADOR");
         return clienteRepository.findByUsuario_Empresa_IdEmpresa(

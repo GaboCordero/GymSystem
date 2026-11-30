@@ -26,6 +26,16 @@ public class AsignacionRutinaController {
         return "asignacion/listado";
     }
 
+    @GetMapping("/clientes")
+    public String clientes(Model model, Authentication authentication) {
+
+        model.addAttribute("asignaciones",
+                rutinaClienteService.getClientesAsignados(
+                        authentication.getName()));
+
+        return "asignacion/clientes";
+    }
+
     @GetMapping("/nuevo")
     public String nuevo(@RequestParam(required = false) Integer idRutina,
             Model model, Authentication authentication) {
