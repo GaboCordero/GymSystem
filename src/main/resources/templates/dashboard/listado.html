@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
 
-    <head th:replace="~{fragmentos/menu :: head('Dashboard')}"></head>
+    <head th:replace="~{fragmentos/menu :: head(#{texto.dashboard})}"></head>
 
     <body class="bg-light">
 
@@ -10,8 +10,8 @@
         <main class="container py-5">
 
             <div class="mb-4">
-                <h2 class="mb-1">Dashboard administrativo</h2>
-                <p class="text-muted mb-0">
+                <h2 class="mb-1" th:text="#{texto.dashboard.administrativo}">Dashboard administrativo</h2>
+                <p class="text-muted mb-0" th:text="#{texto.resumen.general.del.gimnasio}">
                     Resumen general del gimnasio
                 </p>
             </div>
@@ -21,14 +21,14 @@
                 <div class="col-md-6 col-lg-4">
                     <div class="card shadow-sm h-100 border-success">
                         <div class="card-body">
-                            <h6 class="text-muted">Ingresos por membresías del mes</h6>
+                            <h6 class="text-muted" th:text="#{texto.ingresos.por.membresias.del.mes}">Ingresos por membresías del mes</h6>
 
                             <h3 class="text-success mb-2"
                                 th:text="${'₡' + #numbers.formatDecimal(ingresosMes, 1, 'COMMA', 2, 'POINT')}">
                             </h3>
 
                             <a th:href="@{/pago/listado}"
-                               class="text-decoration-none small">
+                               class="text-decoration-none small" th:text="#{texto.ver.pagos}">
                                 Ver pagos
                             </a>
                         </div>
@@ -38,13 +38,13 @@
                 <div class="col-md-6 col-lg-4">
                     <div class="card shadow-sm h-100">
                         <div class="card-body">
-                            <h6 class="text-muted">Clientes registrados</h6>
+                            <h6 class="text-muted" th:text="#{texto.clientes.registrados}">Clientes registrados</h6>
 
                             <h3 class="text-primary mb-2"
                                 th:text="${totalClientes}">0</h3>
 
                             <a th:href="@{/cliente/listado}"
-                               class="text-decoration-none small">
+                               class="text-decoration-none small" th:text="#{texto.ver.clientes}">
                                 Ver clientes
                             </a>
                         </div>
@@ -54,12 +54,12 @@
                 <div class="col-md-6 col-lg-4">
                     <div class="card shadow-sm h-100">
                         <div class="card-body">
-                            <h6 class="text-muted">Clientes activos</h6>
+                            <h6 class="text-muted" th:text="#{texto.clientes.activos}">Clientes activos</h6>
 
                             <h3 class="text-success mb-2"
                                 th:text="${clientesActivos}">0</h3>
 
-                            <span class="text-muted small">
+                            <span class="text-muted small" th:text="#{texto.cuentas.habilitadas}">
                                 Cuentas habilitadas
                             </span>
                         </div>
@@ -69,13 +69,13 @@
                 <div class="col-md-6 col-lg-4">
                     <div class="card shadow-sm h-100">
                         <div class="card-body">
-                            <h6 class="text-muted">Membresías vigentes</h6>
+                            <h6 class="text-muted" th:text="#{texto.membresias.vigentes}">Membresías vigentes</h6>
 
                             <h3 class="text-primary mb-2"
                                 th:text="${membresiasVigentes}">0</h3>
 
                             <a th:href="@{/membresia/listado}"
-                               class="text-decoration-none small">
+                               class="text-decoration-none small" th:text="#{texto.ver.membresias}">
                                 Ver membresías
                             </a>
                         </div>
@@ -85,13 +85,13 @@
                 <div class="col-md-6 col-lg-4">
                     <div class="card shadow-sm h-100">
                         <div class="card-body">
-                            <h6 class="text-muted">Asistencias de hoy</h6>
+                            <h6 class="text-muted" th:text="#{texto.asistencias.de.hoy}">Asistencias de hoy</h6>
 
                             <h3 class="text-primary mb-2"
                                 th:text="${asistenciasHoy}">0</h3>
 
                             <a th:href="@{/asistencia/listado}"
-                               class="text-decoration-none small">
+                               class="text-decoration-none small" th:text="#{texto.registrar.asistencia}">
                                 Registrar asistencia
                             </a>
                         </div>
@@ -101,12 +101,12 @@
                 <div class="col-md-6 col-lg-4">
                     <div class="card shadow-sm h-100">
                         <div class="card-body">
-                            <h6 class="text-muted">Asistencias del mes</h6>
+                            <h6 class="text-muted" th:text="#{texto.asistencias.del.mes}">Asistencias del mes</h6>
 
                             <h3 class="text-success mb-2"
                                 th:text="${asistenciasMes}">0</h3>
 
-                            <span class="text-muted small">
+                            <span class="text-muted small" th:text="#{texto.entradas.registradas}">
                                 Entradas registradas
                             </span>
                         </div>
@@ -122,7 +122,7 @@
 
                         <div class="card-body">
 
-                            <h5 class="card-title mb-4">
+                            <h5 class="card-title mb-4" th:text="#{texto.asistencias.de.los.ultimos.7.dias}">
                                 Asistencias de los últimos 7 días
                             </h5>
 
@@ -160,7 +160,7 @@
 
                         <div class="card-body">
 
-                            <h5 class="card-title mb-4">
+                            <h5 class="card-title mb-4" th:text="#{texto.ingresos.de.los.ultimos.6.meses}">
                                 Ingresos de los últimos 6 meses
                             </h5>
 
@@ -202,12 +202,12 @@
 
                     <div class="d-flex justify-content-between align-items-center mb-3">
 
-                        <h5 class="card-title mb-0">
+                        <h5 class="card-title mb-0" th:text="#{texto.ultimas.asistencias}">
                             Últimas asistencias
                         </h5>
 
                         <a th:href="@{/asistencia/listado}"
-                           class="btn btn-outline-primary btn-sm">
+                           class="btn btn-outline-primary btn-sm" th:text="#{texto.ver.todas}">
                             Ver todas
                         </a>
 
@@ -219,9 +219,9 @@
 
                             <thead>
                                 <tr>
-                                    <th>Cliente</th>
-                                    <th>Fecha</th>
-                                    <th>Hora</th>
+                                    <th th:text="#{texto.cliente}">Cliente</th>
+                                    <th th:text="#{texto.fecha}">Fecha</th>
+                                    <th th:text="#{texto.hora}">Hora</th>
                                 </tr>
                             </thead>
 
@@ -241,7 +241,7 @@
                                 </tr>
 
                                 <tr th:if="${#lists.isEmpty(ultimasAsistencias)}">
-                                    <td colspan="3" class="text-center text-muted">
+                                    <td colspan="3" class="text-center text-muted" th:text="#{texto.no.hay.asistencias.registradas}">
                                         No hay asistencias registradas.
                                     </td>
                                 </tr>

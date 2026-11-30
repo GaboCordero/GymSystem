@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
-    <head th:replace="~{fragmentos/menu :: head('Asistencias')}"></head>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+    <head th:replace="~{fragmentos/menu :: head(#{texto.asistencias})}"></head>
 
     <body class="bg-light">
 
@@ -8,28 +8,28 @@
 
         <main class="container py-5">
 
-            <h2 class="mb-4">Registro de asistencias</h2>
+            <h2 class="mb-4" th:text="#{texto.registro.de.asistencias}">Registro de asistencias</h2>
 
             <div th:replace="~{fragmentos/menu :: mensajes}"></div>
 
             <div class="card shadow-sm mb-4">
                 <div class="card-body">
 
-                    <h5 class="card-title mb-3">Registrar asistencia</h5>
+                    <h5 class="card-title mb-3" th:text="#{texto.registrar.asistencia}">Registrar asistencia</h5>
 
                     <form th:action="@{/asistencia/guardar}" method="post">
 
                         <div class="row align-items-end">
 
                             <div class="col-md-8 mb-3">
-                                <label for="idCliente" class="form-label">
+                                <label for="idCliente" class="form-label" th:text="#{texto.cliente}">
                                     Cliente
                                 </label>
 
                                 <select id="idCliente" name="idCliente"
                                         class="form-select" required>
 
-                                    <option value="">Seleccione un cliente</option>
+                                    <option value="" th:text="#{texto.seleccione.un.cliente}">Seleccione un cliente</option>
 
                                     <option th:each="cliente : ${clientes}"
                                             th:value="${cliente.idCliente}"
@@ -41,7 +41,7 @@
 
                             <div class="col-md-4 mb-3">
                                 <button type="submit" class="btn btn-primary w-100"
-                                        th:disabled="${#lists.isEmpty(clientes)}">
+                                        th:disabled="${#lists.isEmpty(clientes)}" th:text="#{texto.registrar.asistencia}">
                                     Registrar asistencia
                                 </button>
                             </div>
@@ -56,7 +56,7 @@
             <div class="card shadow-sm">
                 <div class="card-body">
 
-                    <h5 class="card-title mb-3">Historial de asistencias</h5>
+                    <h5 class="card-title mb-3" th:text="#{texto.historial.de.asistencias}">Historial de asistencias</h5>
 
                     <div class="table-responsive">
 
@@ -64,10 +64,10 @@
 
                             <thead>
                                 <tr>
-                                    <th>Cliente</th>
-                                    <th>Fecha</th>
-                                    <th>Hora</th>
-                                    <th>Registrado por</th>
+                                    <th th:text="#{texto.cliente}">Cliente</th>
+                                    <th th:text="#{texto.fecha}">Fecha</th>
+                                    <th th:text="#{texto.hora}">Hora</th>
+                                    <th th:text="#{texto.registrado.por}">Registrado por</th>
                                 </tr>
                             </thead>
 
@@ -86,7 +86,7 @@
                                 </tr>
 
                                 <tr th:if="${#lists.isEmpty(asistencias)}">
-                                    <td colspan="4" class="text-center text-muted">
+                                    <td colspan="4" class="text-center text-muted" th:text="#{texto.no.hay.asistencias.registradas}">
                                         No hay asistencias registradas.
                                     </td>
                                 </tr>

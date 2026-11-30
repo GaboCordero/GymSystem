@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
 
-    <head th:replace="~{fragmentos/menu :: head('Mi historial')}"></head>
+    <head th:replace="~{fragmentos/menu :: head(#{texto.mi.historial})}"></head>
 
     <body class="bg-light">
 
@@ -9,7 +9,7 @@
 
         <main class="container py-5">
 
-            <h2 class="mb-4">Mi historial</h2>
+            <h2 class="mb-4" th:text="#{texto.mi.historial}">Mi historial</h2>
 
             <div class="row mb-4">
 
@@ -17,7 +17,7 @@
                     <div class="card shadow-sm h-100">
                         <div class="card-body">
 
-                            <h6 class="text-muted">
+                            <h6 class="text-muted" th:text="#{texto.total.pagado.en.membresias}">
                                 Total pagado en membresías
                             </h6>
 
@@ -33,7 +33,7 @@
                     <div class="card shadow-sm h-100">
                         <div class="card-body">
 
-                            <h6 class="text-muted">
+                            <h6 class="text-muted" th:text="#{texto.total.de.asistencias}">
                                 Total de asistencias
                             </h6>
 
@@ -50,7 +50,7 @@
             <div class="card shadow-sm mb-4">
                 <div class="card-body">
 
-                    <h5 class="card-title mb-3">Historial de pagos</h5>
+                    <h5 class="card-title mb-3" th:text="#{texto.historial.de.pagos}">Historial de pagos</h5>
 
                     <div class="table-responsive">
 
@@ -58,11 +58,11 @@
 
                             <thead>
                                 <tr>
-                                    <th>Fecha</th>
-                                    <th>Plan</th>
-                                    <th>Monto</th>
-                                    <th>Método</th>
-                                    <th>Referencia</th>
+                                    <th th:text="#{texto.fecha}">Fecha</th>
+                                    <th th:text="#{texto.plan}">Plan</th>
+                                    <th th:text="#{texto.monto}">Monto</th>
+                                    <th th:text="#{texto.metodo}">Método</th>
+                                    <th th:text="#{texto.referencia}">Referencia</th>
                                 </tr>
                             </thead>
 
@@ -76,7 +76,7 @@
 
                                     <td th:text="${'₡' + #numbers.formatDecimal(pago.monto, 1, 'COMMA', 2, 'POINT')}"></td>
 
-                                    <td th:text="${pago.metodoPago}"></td>
+                                    <td th:text="${@textoIdioma.traducir(pago.metodoPago)}"></td>
 
                                     <td th:text="${pago.referencia != null ? pago.referencia : '-'}"></td>
 
@@ -84,7 +84,7 @@
 
                                 <tr th:if="${#lists.isEmpty(pagos)}">
 
-                                    <td colspan="5" class="text-center text-muted">
+                                    <td colspan="5" class="text-center text-muted" th:text="#{texto.no.tiene.pagos.registrados}">
                                         No tiene pagos registrados.
                                     </td>
 
@@ -101,7 +101,7 @@
             <div class="card shadow-sm">
                 <div class="card-body">
 
-                    <h5 class="card-title mb-3">
+                    <h5 class="card-title mb-3" th:text="#{texto.historial.de.asistencias}">
                         Historial de asistencias
                     </h5>
 
@@ -111,8 +111,8 @@
 
                             <thead>
                                 <tr>
-                                    <th>Fecha</th>
-                                    <th>Hora de ingreso</th>
+                                    <th th:text="#{texto.fecha}">Fecha</th>
+                                    <th th:text="#{texto.hora.de.ingreso}">Hora de ingreso</th>
                                 </tr>
                             </thead>
 
@@ -128,7 +128,7 @@
 
                                 <tr th:if="${#lists.isEmpty(asistencias)}">
 
-                                    <td colspan="2" class="text-center text-muted">
+                                    <td colspan="2" class="text-center text-muted" th:text="#{texto.no.tiene.asistencias.registradas}">
                                         No tiene asistencias registradas.
                                     </td>
 

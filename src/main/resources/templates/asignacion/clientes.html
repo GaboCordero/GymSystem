@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
-    <head th:replace="~{fragmentos/menu :: head('Mis clientes')}"></head>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+    <head th:replace="~{fragmentos/menu :: head(#{texto.mis.clientes})}"></head>
 
     <body class="bg-light">
 
@@ -9,16 +9,16 @@
         <main class="container py-5">
 
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <h2 class="mb-0">Mis clientes</h2>
+                <h2 class="mb-0" th:text="#{texto.mis.clientes}">Mis clientes</h2>
 
-                <a th:href="@{/asignacion/nuevo}" class="btn btn-primary">
+                <a th:href="@{/asignacion/nuevo}" class="btn btn-primary" th:text="#{texto.asignar.rutina}">
                     Asignar rutina
                 </a>
             </div>
 
             <div class="card shadow-sm mb-4">
                 <div class="card-body">
-                    <h6 class="text-muted">Clientes asignados</h6>
+                    <h6 class="text-muted" th:text="#{texto.clientes.asignados}">Clientes asignados</h6>
                     <h2 class="mb-0 text-primary"
                         th:text="${#lists.size(asignaciones)}">0</h2>
                 </div>
@@ -33,12 +33,12 @@
 
                             <thead>
                                 <tr>
-                                    <th>Cliente</th>
-                                    <th>Correo</th>
-                                    <th>Teléfono</th>
-                                    <th>Rutina actual</th>
-                                    <th>Fecha de asignación</th>
-                                    <th>Estado</th>
+                                    <th th:text="#{texto.cliente}">Cliente</th>
+                                    <th th:text="#{texto.correo}">Correo</th>
+                                    <th th:text="#{texto.telefono}">Teléfono</th>
+                                    <th th:text="#{texto.rutina.actual}">Rutina actual</th>
+                                    <th th:text="#{texto.fecha.de.asignacion}">Fecha de asignación</th>
+                                    <th th:text="#{texto.estado}">Estado</th>
                                 </tr>
                             </thead>
 
@@ -57,7 +57,7 @@
                                     <td th:text="${#temporals.format(asignacion.fechaAsignacion, 'dd/MM/yyyy')}"></td>
 
                                     <td>
-                                        <span class="badge bg-success">
+                                        <span class="badge bg-success" th:text="#{texto.asignado}">
                                             Asignado
                                         </span>
                                     </td>
@@ -65,7 +65,7 @@
                                 </tr>
 
                                 <tr th:if="${#lists.isEmpty(asignaciones)}">
-                                    <td colspan="6" class="text-center text-muted">
+                                    <td colspan="6" class="text-center text-muted" th:text="#{texto.no.tiene.clientes.asignados.actualmente}">
                                         No tiene clientes asignados actualmente.
                                     </td>
                                 </tr>

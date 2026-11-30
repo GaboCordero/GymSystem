@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Iniciar sesión - GymSystem</title>
+        <title th:text="#{texto.iniciar.sesion.gymsystem}">Iniciar sesión - GymSystem</title>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     </head>
     <body class="bg-light">
@@ -12,39 +12,44 @@
             <div class="card shadow-sm border-0" style="width: 100%; max-width: 420px;">
                 <div class="card-body p-5">
 
+
                     <h2 class="text-center mb-2">GymSystem</h2>
-                    <h4 class="text-center mb-2">Iniciar sesión</h4>
-                    <p class="text-center text-muted mb-4">
+                    <h4 class="text-center mb-2" th:text="#{texto.iniciar.sesion}">Iniciar sesión</h4>
+                    <p class="text-center text-muted mb-4" th:text="#{texto.ingrese.sus.credenciales.para.acceder.al.sistema}">
                         Ingrese sus credenciales para acceder al sistema.
                     </p>
 
-                    <div th:if="${param.error}" class="alert alert-danger">
+                    <div th:if="${param.error}" class="alert alert-danger" th:text="#{texto.usuario.o.contrasena.incorrectos}">
                         Usuario o contraseña incorrectos.
                     </div>
 
-                    <div th:if="${param.logout}" class="alert alert-success">
+                    <div th:if="${param.logout}" class="alert alert-success" th:text="#{texto.sesion.cerrada.correctamente}">
                         Sesión cerrada correctamente.
                     </div>
 
                     <form th:action="@{/login}" method="post">
 
                         <div class="mb-3">
-                            <label for="username" class="form-label">Usuario</label>
+                            <label for="username" class="form-label" th:text="#{texto.usuario}">Usuario</label>
                             <input type="text" class="form-control" id="username"
                                    name="username" required autofocus>
                         </div>
 
                         <div class="mb-4">
-                            <label for="password" class="form-label">Contraseña</label>
+                            <label for="password" class="form-label" th:text="#{texto.contrasena}">Contraseña</label>
                             <input type="password" class="form-control" id="password"
                                    name="password" required>
                         </div>
 
-                        <button type="submit" class="btn btn-dark w-100">
+                        <button type="submit" class="btn btn-dark w-100" th:text="#{texto.iniciar.sesion}">
                             Iniciar sesión
                         </button>
 
                     </form>
+
+                    <div class="d-flex justify-content-center mt-3">
+                        <div th:replace="~{fragmentos/menu :: idiomas}"></div>
+                    </div>
 
                 </div>
             </div>

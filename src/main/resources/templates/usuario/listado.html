@@ -1,70 +1,27 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
-    <head th:replace="~{fragmentos/menu :: head('Usuarios')}"></head>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+    <head th:replace="~{fragmentos/menu :: head(#{texto.usuarios})}"></head>
     <body class="bg-light">
 
-        <th:block th:unless="${superadmin}">
-            <nav th:replace="~{fragmentos/menu :: menuAdmin}"></nav>
-        </th:block>
-
-        <nav th:if="${superadmin}" class="navbar navbar-dark bg-dark">
-            <div class="container">
-                <a class="navbar-brand" th:href="@{/empresa/listado}">GymSystem</a>
-                <form th:action="@{/logout}" method="post">
-                    <button type="submit" class="btn btn-outline-light btn-sm">
-                        Cerrar sesión
-                    </button>
-                </form>
-            </div>
-        </nav>
+    <nav th:replace="~{fragmentos/menu :: menuSegunRol}"></nav>
 
         <main class="container py-5">
 
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <h2 class="mb-0">Gestión de usuarios</h2>
+                <h2 class="mb-0" th:text="#{texto.gestion.de.usuarios}">Gestión de usuarios</h2>
 
                 <div class="d-flex gap-2">
-                    <a th:href="@{/usuario/nuevo}" class="btn btn-primary">
+                    <a th:href="@{/usuario/nuevo}" class="btn btn-primary" th:text="#{texto.registrar.usuario}">
                         Registrar usuario
-                    </a>
-
-                    <a th:unless="${superadmin}"
-                       th:href="@{/cliente/listado}"
-                       class="btn btn-outline-primary">
-                        Gestión de clientes
-                    </a>
-
-                    <a th:unless="${superadmin}"
-                       th:href="@{/plan/listado}"
-                       class="btn btn-outline-primary">
-                        Planes de membresía
-                    </a>
-
-                    <a th:unless="${superadmin}"
-                       th:href="@{/membresia/listado}"
-                       class="btn btn-outline-primary">
-                        Membresías y pagos
-                    </a>
-
-                    <a th:href="@{/venta/listado}" class="btn btn-outline-primary">Gestión de ventas</a>
-                    
-                    <a th:href="@{/producto/listado}" class="btn btn-outline-primary">
-                        Gestión de productos
-                    </a>
-                    
-                    <a th:if="${superadmin}"
-                       th:href="@{/empresa/listado}"
-                       class="btn btn-outline-primary">
-                        Gestión de empresas
-                    </a>
+                    </a>                    
                 </div>
             </div>
 
             <div th:if="${mensaje}" class="alert alert-success"
-                 th:text="${mensaje}"></div>
+                 th:text="${@textoIdioma.traducir(mensaje)}"></div>
 
             <div th:if="${error}" class="alert alert-danger"
-                 th:text="${error}"></div>
+                 th:text="${@textoIdioma.traducir(error)}"></div>
 
             <div class="card shadow-sm">
                 <div class="card-body">
@@ -72,13 +29,13 @@
                         <table class="table table-hover align-middle">
                             <thead>
                                 <tr>
-                                    <th>Nombre</th>
-                                    <th>Usuario</th>
-                                    <th>Correo</th>
-                                    <th>Gimnasio</th>
-                                    <th>Roles</th>
-                                    <th>Estado</th>
-                                    <th>Acciones</th>
+                                    <th th:text="#{texto.nombre}">Nombre</th>
+                                    <th th:text="#{texto.usuario}">Usuario</th>
+                                    <th th:text="#{texto.correo}">Correo</th>
+                                    <th th:text="#{texto.gimnasio}">Gimnasio</th>
+                                    <th th:text="#{texto.roles}">Roles</th>
+                                    <th th:text="#{texto.estado}">Estado</th>
+                                    <th th:text="#{texto.acciones}">Acciones</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -86,16 +43,16 @@
                                     <td th:text="${usuario.nombre + ' ' + usuario.apellidos}"></td>
                                     <td th:text="${usuario.username}"></td>
                                     <td th:text="${usuario.correo}"></td>
-                                    <td th:text="${usuario.empresa != null ? usuario.empresa.nombre : 'Plataforma'}"></td>
+                                    <td th:text="${usuario.empresa != null ? usuario.empresa.nombre : @textoIdioma.traducir('Plataforma')}"></td>
                                     <td>
                                         <span th:each="rol : ${usuario.roles}"
                                               class="badge bg-primary me-1"
-                                              th:text="${rol.rol}">
+                                              th:text="${@textoIdioma.traducir(rol.rol)}">
                                         </span>
                                     </td>
                                     <td>
-                                        <span th:if="${usuario.activo}" class="badge bg-success">Activo</span>
-                                        <span th:unless="${usuario.activo}" class="badge bg-secondary">Inactivo</span>
+                                        <span th:if="${usuario.activo}" class="badge bg-success" th:text="#{texto.activo}">Activo</span>
+                                        <span th:unless="${usuario.activo}" class="badge bg-secondary" th:text="#{texto.inactivo}">Inactivo</span>
                                     </td>
 
                                     <td>
@@ -106,7 +63,7 @@
                                              and usuario.roles.?[rol == 'ADMIN' or rol == 'SUPERADMIN'].isEmpty()))}">
 
                                             <a th:href="@{/usuario/modificar/{id}(id=${usuario.idUsuario})}"
-                                               class="btn btn-outline-primary btn-sm">
+                                               class="btn btn-outline-primary btn-sm" th:text="#{texto.editar}">
                                                 Editar
                                             </a>
 
@@ -116,7 +73,7 @@
                                                 <button type="submit"
                                                         class="btn btn-sm"
                                                         th:classappend="${usuario.activo} ? 'btn-outline-danger' : 'btn-outline-success'"
-                                                        th:text="${usuario.activo} ? 'Desactivar' : 'Activar'">
+                                                        th:text="${usuario.activo} ? #{texto.desactivar} : #{texto.activar}">
                                                 </button>
                                             </form>
                                         </div>
@@ -125,7 +82,7 @@
                                 </tr>
 
                                 <tr th:if="${#lists.isEmpty(usuarios)}">
-                                    <td colspan="7" class="text-center text-muted">
+                                    <td colspan="7" class="text-center text-muted" th:text="#{texto.no.hay.usuarios.registrados}">
                                         No hay usuarios registrados.
                                     </td>
                                 </tr>

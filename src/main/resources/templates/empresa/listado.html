@@ -1,58 +1,38 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Empresas - GymSystem</title>
+        <title th:text="#{texto.empresas.gymsystem}">Empresas - GymSystem</title>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     </head>
     <body class="bg-light">
 
-        <nav class="navbar navbar-dark bg-dark">
-            <div class="container">
-                <a class="navbar-brand" th:href="@{/empresa/listado}">GymSystem</a>
-
-                <form th:action="@{/logout}" method="post">
-                    <button type="submit" class="btn btn-outline-light btn-sm">
-                        Cerrar sesión
-                    </button>
-                </form>
-            </div>
-        </nav>
+        <nav th:replace="~{fragmentos/menu :: menuSuperAdmin}"></nav>
 
         <main class="container py-5">
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <h2>Gestión de empresas</h2>
+                <h2 th:text="#{texto.gestion.de.empresas}">Gestión de empresas</h2>
 
                 <div class="d-flex gap-2">
-                    <a th:href="@{/empresa/nuevo}" class="btn btn-primary">
+                    <a th:href="@{/empresa/nuevo}" class="btn btn-primary" th:text="#{texto.registrar.empresa}">
                         Registrar empresa
                     </a>
-
-                    <a th:href="@{/producto/listado}" class="btn btn-outline-primary">
-                        Gestión de productos
-                    </a>
-                    
-                    <a th:href="@{/usuario/listado}" class="btn btn-outline-primary">
-                        Gestión de usuarios
-                    </a>
-                    
-                    <a th:href="@{/venta/listado}" class="btn btn-outline-primary">Gestión de ventas</a>
                 </div>
             </div>
 
-            <div th:if="${mensaje}" class="alert alert-success" th:text="${mensaje}"></div>
+            <div th:if="${mensaje}" class="alert alert-success" th:text="${@textoIdioma.traducir(mensaje)}"></div>
 
             <div class="card shadow-sm">
                 <div class="card-body">
                     <table class="table table-hover align-middle">
                         <thead>
                             <tr>
-                                <th>Nombre</th>
-                                <th>Teléfono</th>
-                                <th>Correo</th>
-                                <th>Estado</th>
-                                <th>Acciones</th>
+                                <th th:text="#{texto.nombre}">Nombre</th>
+                                <th th:text="#{texto.telefono}">Teléfono</th>
+                                <th th:text="#{texto.correo}">Correo</th>
+                                <th th:text="#{texto.estado}">Estado</th>
+                                <th th:text="#{texto.acciones}">Acciones</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -61,13 +41,13 @@
                                 <td th:text="${empresa.telefono}"></td>
                                 <td th:text="${empresa.correo}"></td>
                                 <td>
-                                    <span th:if="${empresa.activo}" class="badge bg-success">Activo</span>
-                                    <span th:unless="${empresa.activo}" class="badge bg-secondary">Inactivo</span>
+                                    <span th:if="${empresa.activo}" class="badge bg-success" th:text="#{texto.activo}">Activo</span>
+                                    <span th:unless="${empresa.activo}" class="badge bg-secondary" th:text="#{texto.inactivo}">Inactivo</span>
                                 </td>
 
                                 <td>
                                     <a th:href="@{/empresa/modificar/{id}(id=${empresa.idEmpresa})}"
-                                       class="btn btn-outline-primary btn-sm">
+                                       class="btn btn-outline-primary btn-sm" th:text="#{texto.editar}">
                                         Editar
                                     </a>
 
@@ -77,7 +57,7 @@
                                         <button type="submit"
                                                 class="btn btn-sm"
                                                 th:classappend="${empresa.activo} ? 'btn-outline-danger' : 'btn-outline-success'"
-                                                th:text="${empresa.activo} ? 'Desactivar' : 'Activar'">
+                                                th:text="${empresa.activo} ? #{texto.desactivar} : #{texto.activar}">
                                         </button>
                                     </form>
                                 </td>
