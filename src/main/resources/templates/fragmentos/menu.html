@@ -12,9 +12,10 @@
 
         <nav th:fragment="menuAdmin" class="navbar navbar-expand-lg navbar-dark bg-dark">
             <div class="container">
-                <a class="navbar-brand" th:href="@{/usuario/listado}">GymSystem</a>
+                <a class="navbar-brand" th:href="@{/dashboard/listado}">GymSystem</a>
 
                 <div class="navbar-nav me-auto">
+                    <a class="nav-link" th:href="@{/dashboard/listado}">Dashboard</a>
                     <a class="nav-link" th:href="@{/usuario/listado}">Usuarios</a>
                     <a class="nav-link" th:href="@{/cliente/listado}">Clientes</a>
                     <a class="nav-link" th:href="@{/plan/listado}">Planes</a>

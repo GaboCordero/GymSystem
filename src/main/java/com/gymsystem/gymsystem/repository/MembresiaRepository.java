@@ -18,4 +18,16 @@ public interface MembresiaRepository extends JpaRepository<Membresia, Integer> {
     @Query("UPDATE Membresia m SET m.estado = 'VENCIDA' "
             + "WHERE m.estado IN ('PENDIENTE', 'ACTIVA') AND m.fechaFin < :hoy")
     int marcarVencidas(@Param("hoy") LocalDate hoy);
+
+    @Query("""
+        SELECT COUNT(m) FROM Membresia m
+        WHERE m.cliente.usuario.empresa.idEmpresa = :idEmpresa
+        AND m.plan.empresa.idEmpresa = :idEmpresa
+        AND m.estado = 'ACTIVA'
+        AND m.fechaInicio <= :hoy
+        AND m.fechaFin >= :hoy
+        """)
+    long contarVigentes(
+            @Param("idEmpresa") Integer idEmpresa,
+            @Param("hoy") LocalDate hoy);
 }

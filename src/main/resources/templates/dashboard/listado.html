@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+    <head th:replace="~{fragmentos/menu :: head('Dashboard')}"></head>
+
+    <body class="bg-light">
+
+        <nav th:replace="~{fragmentos/menu :: menuAdmin}"></nav>
+
+        <main class="container py-5">
+
+            <div class="mb-4">
+                <h2 class="mb-1">Dashboard administrativo</h2>
+                <p class="text-muted mb-0">
+                    Resumen general del gimnasio
+                </p>
+            </div>
+
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card shadow-sm h-100 border-success">
+                        <div class="card-body">
+                            <h6 class="text-muted">Ingresos por membresías del mes</h6>
+
+                            <h3 class="text-success mb-2"
+                                th:text="${'₡' + #numbers.formatDecimal(ingresosMes, 1, 'COMMA', 2, 'POINT')}">
+                            </h3>
+
+                            <a th:href="@{/pago/listado}"
+                               class="text-decoration-none small">
+                                Ver pagos
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <h6 class="text-muted">Clientes registrados</h6>
+
+                            <h3 class="text-primary mb-2"
+                                th:text="${totalClientes}">0</h3>
+
+                            <a th:href="@{/cliente/listado}"
+                               class="text-decoration-none small">
+                                Ver clientes
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <h6 class="text-muted">Clientes activos</h6>
+
+                            <h3 class="text-success mb-2"
+                                th:text="${clientesActivos}">0</h3>
+
+                            <span class="text-muted small">
+                                Cuentas habilitadas
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <h6 class="text-muted">Membresías vigentes</h6>
+
+                            <h3 class="text-primary mb-2"
+                                th:text="${membresiasVigentes}">0</h3>
+
+                            <a th:href="@{/membresia/listado}"
+                               class="text-decoration-none small">
+                                Ver membresías
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <h6 class="text-muted">Asistencias de hoy</h6>
+
+                            <h3 class="text-primary mb-2"
+                                th:text="${asistenciasHoy}">0</h3>
+
+                            <a th:href="@{/asistencia/listado}"
+                               class="text-decoration-none small">
+                                Registrar asistencia
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <h6 class="text-muted">Asistencias del mes</h6>
+
+                            <h3 class="text-success mb-2"
+                                th:text="${asistenciasMes}">0</h3>
+
+                            <span class="text-muted small">
+                                Entradas registradas
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row g-3 mb-4">
+
+                <div class="col-lg-6">
+                    <div class="card shadow-sm h-100">
+
+                        <div class="card-body">
+
+                            <h5 class="card-title mb-4">
+                                Asistencias de los últimos 7 días
+                            </h5>
+
+                            <div th:each="dia : ${asistenciasSemana}"
+                                 class="mb-3">
+
+                                <div class="d-flex justify-content-between mb-1">
+
+                                    <span th:text="${dia.fecha}"></span>
+
+                                    <strong th:text="${dia.total}"></strong>
+
+                                </div>
+
+                                <div class="progress" style="height: 18px;">
+
+                                    <div class="progress-bar bg-primary"
+                                         role="progressbar"
+                                         th:style="|width: ${dia.porcentaje}%|"
+                                         th:attr="aria-valuenow=${dia.porcentaje}"
+                                         aria-valuemin="0"
+                                         aria-valuemax="100">
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="card shadow-sm h-100">
+
+                        <div class="card-body">
+
+                            <h5 class="card-title mb-4">
+                                Ingresos de los últimos 6 meses
+                            </h5>
+
+                            <div th:each="registro : ${ingresosHistoricos}"
+                                 class="mb-3">
+
+                                <div class="d-flex justify-content-between mb-1">
+
+                                    <span th:text="${registro.mes}"></span>
+
+                                    <strong th:text="${'₡' + #numbers.formatDecimal(registro.total, 1, 'COMMA', 2, 'POINT')}">
+                                    </strong>
+
+                                </div>
+
+                                <div class="progress" style="height: 18px;">
+
+                                    <div class="progress-bar bg-success"
+                                         role="progressbar"
+                                         th:style="|width: ${registro.porcentaje}%|"
+                                         th:attr="aria-valuenow=${registro.porcentaje}"
+                                         aria-valuemin="0"
+                                         aria-valuemax="100">
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+
+                        <h5 class="card-title mb-0">
+                            Últimas asistencias
+                        </h5>
+
+                        <a th:href="@{/asistencia/listado}"
+                           class="btn btn-outline-primary btn-sm">
+                            Ver todas
+                        </a>
+
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover align-middle">
+
+                            <thead>
+                                <tr>
+                                    <th>Cliente</th>
+                                    <th>Fecha</th>
+                                    <th>Hora</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr th:each="asistencia : ${ultimasAsistencias}">
+
+                                    <td th:text="${asistencia.cliente.usuario.nombre + ' ' + asistencia.cliente.usuario.apellidos}">
+                                    </td>
+
+                                    <td th:text="${#temporals.format(asistencia.fechaAsistencia, 'dd/MM/yyyy')}">
+                                    </td>
+
+                                    <td th:text="${#temporals.format(asistencia.fechaAsistencia, 'HH:mm')}">
+                                    </td>
+
+                                </tr>
+
+                                <tr th:if="${#lists.isEmpty(ultimasAsistencias)}">
+                                    <td colspan="3" class="text-center text-muted">
+                                        No hay asistencias registradas.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+    </body>
+</html>
