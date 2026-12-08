@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+    <head th:replace="~{fragmentos/menu :: head(#{texto.asignaciones.nutricionales})}"></head>
+    <body class="bg-light">
+
+        <nav th:replace="~{fragmentos/menu :: menuEntrenador}"></nav>
+
+        <main class="container py-5">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="mb-0" th:text="#{texto.planes.nutricionales.asignados.a.clientes}">Planes nutricionales asignados a clientes</h2>
+
+                <a th:href="@{/nutricion/asignacion/nuevo}" class="btn btn-primary" th:text="#{texto.asignar.plan.nutricional}">
+                    Asignar plan nutricional
+                </a>
+            </div>
+
+            <div th:replace="~{fragmentos/menu :: mensajes}"></div>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th th:text="#{texto.cliente}">Cliente</th>
+                                    <th th:text="#{texto.plan.nutricional}">Plan nutricional</th>
+                                    <th th:text="#{texto.asignada.por}">Asignada por</th>
+                                    <th th:text="#{texto.fecha}">Fecha</th>
+                                    <th th:text="#{texto.observaciones}">Observaciones</th>
+                                    <th th:text="#{texto.estado}">Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="asignacion : ${asignaciones}">
+                                    <td th:text="${asignacion.cliente.usuario.nombre + ' ' + asignacion.cliente.usuario.apellidos}"></td>
+                                    <td th:text="${asignacion.planNutricional.nombre}"></td>
+                                    <td th:text="${asignacion.entrenador.nombre + ' ' + asignacion.entrenador.apellidos}"></td>
+                                    <td th:text="${#temporals.format(asignacion.fechaAsignacion, 'dd/MM/yyyy')}"></td>
+                                    <td th:text="${asignacion.observaciones}"></td>
+                                    <td>
+                                        <span th:if="${asignacion.activa}" class="badge bg-success" th:text="#{texto.actual}">Actual</span>
+                                        <span th:unless="${asignacion.activa}" class="badge bg-secondary" th:text="#{texto.historial}">Historial</span>
+                                    </td>
+                                </tr>
+
+                                <tr th:if="${#lists.isEmpty(asignaciones)}">
+                                    <td colspan="6" class="text-center text-muted" th:text="#{texto.no.hay.planes.nutricionales.asignados}">
+                                        No hay planes nutricionales asignados.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </body>
+</html>

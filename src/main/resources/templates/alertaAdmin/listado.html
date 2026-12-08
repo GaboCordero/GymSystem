@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+    <head th:replace="~{fragmentos/menu :: head(#{texto.alertas.administrativas})}"></head>
+    <body class="bg-light">
+
+        <nav th:replace="~{fragmentos/menu :: menuAdmin}"></nav>
+
+        <main class="container py-5">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="mb-0" th:text="#{texto.alertas.de.pagos.y.vencimientos}">Alertas de pagos y vencimientos</h2>
+            </div>
+
+            <div th:replace="~{fragmentos/menu :: mensajes}"></div>
+
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h5 class="card-title mb-3" th:text="#{texto.alertas.activas}">Alertas activas</h5>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th th:text="#{texto.categoria}">Categoría</th>
+                                    <th th:text="#{texto.cliente}">Cliente</th>
+                                    <th th:text="#{texto.detalle}">Detalle</th>
+                                    <th th:text="#{texto.fecha}">Fecha</th>
+                                    <th th:text="#{texto.estado}">Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="a : ${alertas}">
+                                    <td th:text="${@textoIdioma.traducir(a.categoria)}"></td>
+                                    <td th:text="${a.clienteNombre}"></td>
+                                    <td th:text="${a.detalle}"></td>
+                                    <td th:text="${a.fechaReferencia}"></td>
+                                    <td>
+                                        <span class="badge"
+                                              th:classappend="${a.nivel == 'danger'} ? 'bg-danger' : (${a.nivel == 'warning'} ? 'bg-warning text-dark' : 'bg-info text-dark')"
+                                              th:text="${@textoIdioma.traducir(a.estado)}">
+                                        </span>
+                                    </td>
+                                </tr>
+
+                                <tr th:if="${#lists.isEmpty(alertas)}">
+                                    <td colspan="5" class="text-center text-muted"
+                                        th:text="#{texto.no.hay.alertas.de.pagos.ni.vencimientos}">
+                                        No hay alertas de pagos ni vencimientos.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title mb-3" th:text="#{texto.historial.de.notificaciones}">Historial de notificaciones</h5>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th th:text="#{texto.fecha}">Fecha</th>
+                                    <th th:text="#{texto.tipo}">Tipo</th>
+                                    <th th:text="#{texto.mensaje}">Mensaje</th>
+                                    <th th:text="#{texto.estado}">Estado</th>
+                                    <th th:text="#{texto.acciones}">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="n : ${notificaciones}">
+                                    <td th:text="${#temporals.format(n.fecha, 'dd/MM/yyyy HH:mm')}"></td>
+                                    <td th:text="${n.tipo}"></td>
+                                    <td th:text="${@textoIdioma.traducir(n.mensaje)}"></td>
+                                    <td>
+                                        <span th:if="${!n.leida}" class="badge bg-primary" th:text="#{texto.no.leida}">No leída</span>
+                                        <span th:if="${n.leida}" class="badge bg-secondary" th:text="#{texto.leida}">Leída</span>
+                                    </td>
+                                    <td>
+                                        <form th:if="${!n.leida}"
+                                              th:action="@{/alertas-admin/leer/{id}(id=${n.id_notificacion})}"
+                                              method="post" class="d-inline">
+                                            <button type="submit" class="btn btn-outline-primary btn-sm"
+                                                    th:text="#{texto.marcar.como.leida}">
+                                                Marcar como leída
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+
+                                <tr th:if="${#lists.isEmpty(notificaciones)}">
+                                    <td colspan="5" class="text-center text-muted"
+                                        th:text="#{texto.no.hay.notificaciones.registradas}">
+                                        No hay notificaciones registradas.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </body>
+</html>

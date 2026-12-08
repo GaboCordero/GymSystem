@@ -82,6 +82,21 @@
                     <a class="nav-link" th:href="@{/venta/listado}"
                        th:text="#{texto.ventas}">Ventas</a>
 
+                    <a class="nav-link" th:href="@{/contratacion-nutricional/listado}"
+                       th:text="#{texto.contrataciones.nutricionales}">Contrataciones nutricionales</a>
+
+                    <a class="nav-link" th:href="@{/pago-nutricional/listado}"
+                       th:text="#{texto.pagos.nutricionales}">Pagos nutricionales</a>
+
+                    <a class="nav-link" th:href="@{/proveedor/listado}"
+                       th:text="#{texto.proveedores}">Proveedores</a>
+
+                    <a class="nav-link" th:href="@{/compra/listado}"
+                       th:text="#{texto.compras}">Compras</a>
+
+                    <a class="nav-link" th:href="@{/alertas-admin/listado}"
+                       th:text="#{texto.alertas.administrativas}">Alertas administrativas</a>
+
                 </div>
 
                 <div th:replace="~{fragmentos/menu :: accionesMenu}"></div>
@@ -112,6 +127,12 @@
 
                     <a class="nav-link" th:href="@{/asignacion/clientes}"
                        th:text="#{texto.mis.clientes}">Mis clientes</a>
+                    
+                    <a class="nav-link" th:href="@{/nutricion/listado}"
+                       th:text="#{texto.planes.nutricionales}">Planes nutricionales</a>
+
+                    <a class="nav-link" th:href="@{/nutricion/asignacion/listado}"
+                       th:text="#{texto.asignaciones.nutricionales}">Asignaciones nutricionales</a>
 
                 </div>
 
@@ -140,6 +161,9 @@
 
                     <a class="nav-link" th:href="@{/mi-historial}"
                        th:text="#{texto.mi.historial}">Mi historial</a>
+
+                    <a class="nav-link" th:href="@{/mi-plan-nutricional}"
+                       th:text="#{texto.mi.plan.nutricional}">Mi plan nutricional</a>
 
                 </div>
 

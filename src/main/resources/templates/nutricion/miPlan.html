@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+    <head th:replace="~{fragmentos/menu :: head(#{texto.mi.plan.nutricional})}"></head>
+    <body class="bg-light">
+
+        <nav th:replace="~{fragmentos/menu :: menuCliente}"></nav>
+
+        <main class="container py-5">
+
+            <h2 class="mb-4" th:text="#{texto.mi.plan.nutricional}">Mi plan nutricional</h2>
+
+            <div th:if="${asignacion == null}" class="alert alert-info" th:text="#{texto.todavia.no.tiene.un.plan.nutricional.asignado}">
+                Todavía no tiene un plan nutricional asignado. Consulte con su entrenador.
+            </div>
+
+            <div th:if="${asignacion != null}">
+
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h4 class="card-title" th:text="${asignacion.planNutricional.nombre}"></h4>
+
+                        <p class="mb-1" th:if="${not #strings.isEmpty(asignacion.planNutricional.objetivo)}">
+                            <strong th:text="#{texto.objetivo.etiqueta}">Objetivo:</strong>
+                            <span th:text="${asignacion.planNutricional.objetivo}"></span>
+                        </p>
+
+                        <p class="mb-1" th:if="${not #strings.isEmpty(asignacion.planNutricional.descripcion)}"
+                           th:text="${asignacion.planNutricional.descripcion}"></p>
+
+                        <p class="mb-1">
+                            <strong th:text="#{texto.asignada.por.etiqueta}">Asignada por:</strong>
+                            <span th:text="${asignacion.entrenador.nombre + ' ' + asignacion.entrenador.apellidos}"></span>
+                            <th:block th:text="#{texto.el}">el</th:block>
+                            <span th:text="${#temporals.format(asignacion.fechaAsignacion, 'dd/MM/yyyy')}"></span>
+                        </p>
+
+                        <div th:if="${not #strings.isEmpty(asignacion.observaciones)}" class="alert alert-light border mt-3 mb-0">
+                            <strong th:text="#{texto.indicaciones.del.entrenador.etiqueta}">Indicaciones del entrenador:</strong>
+                            <span th:text="${asignacion.observaciones}"></span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+    </body>
+</html>

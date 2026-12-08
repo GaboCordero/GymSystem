@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+    <head th:replace="~{fragmentos/menu :: head(#{texto.compras})}"></head>
+    <body class="bg-light">
+
+        <nav th:replace="~{fragmentos/menu :: menuAdmin}"></nav>
+
+        <main class="container py-5">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="mb-0" th:text="#{texto.gestion.de.compras}">Gestión de compras</h2>
+
+                <a th:href="@{/compra/nuevo}" class="btn btn-primary" th:text="#{texto.registrar.compra}">
+                    Registrar compra
+                </a>
+            </div>
+
+            <div th:replace="~{fragmentos/menu :: mensajes}"></div>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th th:text="#{texto.fecha}">Fecha</th>
+                                    <th th:text="#{texto.proveedor}">Proveedor</th>
+                                    <th th:text="#{texto.total}">Total</th>
+                                    <th th:text="#{texto.observaciones}">Observaciones</th>
+                                    <th th:text="#{texto.acciones}">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="c : ${compras}">
+                                    <td th:text="${#temporals.format(c.fechaCompra, 'dd/MM/yyyy HH:mm')}"></td>
+                                    <td th:text="${c.proveedor.nombre}"></td>
+                                    <td th:text="${'₡' + #numbers.formatDecimal(c.total, 1, 'COMMA', 2, 'POINT')}"></td>
+                                    <td th:text="${c.observaciones}"></td>
+                                    <td>
+                                        <a th:href="@{/compra/detalle/{id}(id=${c.idCompra})}"
+                                           class="btn btn-outline-primary btn-sm" th:text="#{texto.ver.detalle}">
+                                            Ver detalle
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr th:if="${#lists.isEmpty(compras)}">
+                                    <td colspan="5" class="text-center text-muted" th:text="#{texto.no.hay.compras.registradas}">
+                                        No hay compras registradas.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </body>
+</html>
