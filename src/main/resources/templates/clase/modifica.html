@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+    <head th:replace="~{fragmentos/menu :: head(#{texto.clases.grupales})}"></head>
+    <body class="bg-light">
+
+        <nav th:replace="~{fragmentos/menu :: menuAdmin}"></nav>
+
+        <main class="container py-5">
+
+            <div class="card shadow-sm mx-auto" style="max-width: 760px;">
+                <div class="card-body p-4">
+
+                    <h3 class="mb-3"
+                        th:text="${clase.idClase == null} ? #{texto.crear.clase} : #{texto.editar.clase}">
+                    </h3>
+
+                    <div th:replace="~{fragmentos/menu :: mensajes}"></div>
+
+                    <div th:if="${#lists.isEmpty(entrenadores)}" class="alert alert-warning"
+                         th:text="#{texto.no.hay.entrenadores.activos.registre.uno.antes.de.crear.clases}">
+                        No hay entrenadores activos. Registre uno antes de crear clases.
+                    </div>
+
+                    <form th:action="@{/clase/guardar}" th:object="${clase}" method="post">
+
+                        <input type="hidden" th:field="*{idClase}">
+
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label" th:text="#{texto.nombre.obligatorio}">Nombre *</label>
+                            <input type="text" id="nombre" th:field="*{nombre}" class="form-control"
+                                   maxlength="100" required
+                                   th:placeholder="#{texto.ejemplo.spinning.yoga.funcional}">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="descripcion" class="form-label" th:text="#{texto.descripcion}">Descripción</label>
+                            <textarea id="descripcion" th:field="*{descripcion}" class="form-control"
+                                      rows="2" maxlength="255"></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="idEntrenador" class="form-label" th:text="#{texto.entrenador.responsable.obligatorio}">
+                                Entrenador responsable *
+                            </label>
+                            <select id="idEntrenador" name="idEntrenador" class="form-select" required>
+                                <option value="" th:text="#{texto.seleccione.un.entrenador}">Seleccione un entrenador</option>
+                                <option th:each="entrenador : ${entrenadores}"
+                                        th:value="${entrenador.idUsuario}"
+                                        th:selected="${entrenador.idUsuario == idEntrenador}"
+                                        th:text="${entrenador.nombre + ' ' + entrenador.apellidos + ' (' + entrenador.username + ')'}">
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="fechaHoraInicio" class="form-label" th:text="#{texto.inicio.obligatorio}">Inicio *</label>
+                                <input type="datetime-local" id="fechaHoraInicio" th:field="*{fechaHoraInicio}"
+                                       class="form-control" required>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="fechaHoraFin" class="form-label" th:text="#{texto.fin.obligatorio}">Fin *</label>
+                                <input type="datetime-local" id="fechaHoraFin" th:field="*{fechaHoraFin}"
+                                       class="form-control" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="cupoMaximo" class="form-label" th:text="#{texto.cupo.maximo.obligatorio}">Cupo máximo *</label>
+                            <input type="number" id="cupoMaximo" th:field="*{cupoMaximo}" class="form-control"
+                                   min="1" max="200" required>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2">
+                            <a th:href="@{/clase/listado}" class="btn btn-secondary" th:text="#{texto.cancelar}">
+                                Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-primary" th:text="#{texto.guardar}"
+                                    th:disabled="${#lists.isEmpty(entrenadores)}">
+                                Guardar
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </main>
+    </body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+    <head th:replace="~{fragmentos/menu :: head(#{texto.registrar.contratacion.nutricional})}"></head>
+    <body class="bg-light">
+
+        <nav th:replace="~{fragmentos/menu :: menuAdmin}"></nav>
+
+        <main class="container py-5">
+
+            <div class="card shadow-sm mx-auto" style="max-width: 700px;">
+                <div class="card-body p-4">
+
+                    <h3 class="mb-3" th:text="#{texto.registrar.contratacion.nutricional}">Registrar contratación nutricional</h3>
+
+                    <p class="text-muted"
+                       th:text="#{texto.la.contratacion.queda.en.estado.pendiente.hasta.que.se.registre.el.pago.completo}">
+                        La contratación queda en estado PENDIENTE hasta que se registre el pago completo.
+                    </p>
+
+                    <div th:replace="~{fragmentos/menu :: mensajes}"></div>
+
+                    <div th:if="${#lists.isEmpty(clientes)}" class="alert alert-warning"
+                         th:text="#{texto.no.hay.clientes.activos.primero.registre.uno.en.gestion.de.clientes}">
+                        No hay clientes activos. Primero registre uno en Gestión de clientes.
+                    </div>
+
+                    <div th:if="${#lists.isEmpty(planes)}" class="alert alert-warning"
+                         th:text="#{texto.no.hay.planes.nutricionales.activos.primero.cree.uno}">
+                        No hay planes nutricionales activos. Primero cree uno.
+                    </div>
+
+                    <form th:action="@{/contratacion-nutricional/guardar}" method="post">
+
+                        <div class="mb-3">
+                            <label class="form-label" th:text="#{texto.cliente.obligatorio}">Cliente *</label>
+                            <select name="idCliente" class="form-select" required>
+                                <option value="" th:text="#{texto.seleccione.un.cliente}">Seleccione un cliente</option>
+                                <option th:each="cliente : ${clientes}"
+                                        th:value="${cliente.idCliente}"
+                                        th:selected="${cliente.idCliente == idClienteSeleccionado}"
+                                        th:text="${cliente.usuario.nombre + ' ' + cliente.usuario.apellidos + ' (' + cliente.usuario.username + ')'}">
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" th:text="#{texto.plan.nutricional.obligatorio}">Plan nutricional *</label>
+                            <select name="idPlanNutricional" class="form-select" required>
+                                <option value="" th:text="#{texto.seleccione.un.plan.nutricional}">Seleccione un plan nutricional</option>
+                                <option th:each="plan : ${planes}"
+                                        th:value="${plan.idPlanNutricional}"
+                                        th:text="${plan.nombre + (plan.duracionDias != null ? ' - ' + plan.duracionDias + ' ' + @textoIdioma.traducir('días') : '') + (plan.precio != null ? ' - ₡' + #numbers.formatDecimal(plan.precio, 1, 'COMMA', 2, 'POINT') : '')}">
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label" th:text="#{texto.fecha.de.inicio.obligatorio}">Fecha de inicio *</label>
+                            <input type="date" name="fechaInicio" class="form-control"
+                                   th:value="${hoy}" required>
+                            <div class="form-text" th:text="#{texto.la.fecha.de.fin.se.calcula.con.la.duracion.del.plan}">
+                                La fecha de fin se calcula con la duración del plan.
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2">
+                            <a th:href="@{/contratacion-nutricional/listado}" class="btn btn-secondary"
+                               th:text="#{texto.cancelar}">
+                                Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-primary"
+                                    th:disabled="${#lists.isEmpty(clientes) or #lists.isEmpty(planes)}"
+                                    th:text="#{texto.guardar}">
+                                Guardar
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </main>
+    </body>
+</html>

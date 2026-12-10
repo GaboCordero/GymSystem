@@ -1,6 +1,8 @@
 package com.gymsystem.gymsystem.domain;
+
 import jakarta.persistence.*;
 import lombok.Data;
+import java.math.BigDecimal;
 
 @Data
 @Entity
@@ -19,8 +21,11 @@ public class Producto {
 
     private String descripcion;
 
-    @Column(nullable = false)
-    private Double precio;
+    @Column(name = "ruta_imagen", length = 255)
+    private String rutaImagen;
+
+    @Column(precision = 10, scale = 2, nullable = false)
+    private BigDecimal precio;
 
     @Column(nullable = false)
     private Integer existencias = 0;

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+    <head th:replace="~{fragmentos/menu :: head(#{texto.detalle.de.compra})}"></head>
+    <body class="bg-light">
+
+        <nav th:replace="~{fragmentos/menu :: menuAdmin}"></nav>
+
+        <main class="container py-5">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="mb-0" th:text="#{texto.detalle.de.compra}">Detalle de compra</h2>
+
+                <a th:href="@{/compra/listado}" class="btn btn-outline-secondary" th:text="#{texto.volver.al.listado}">
+                    Volver al listado
+                </a>
+            </div>
+
+            <div th:replace="~{fragmentos/menu :: mensajes}"></div>
+
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-3" th:text="#{texto.fecha}">Fecha</dt>
+                        <dd class="col-sm-9" th:text="${#temporals.format(compra.fechaCompra, 'dd/MM/yyyy HH:mm')}"></dd>
+
+                        <dt class="col-sm-3" th:text="#{texto.proveedor}">Proveedor</dt>
+                        <dd class="col-sm-9" th:text="${compra.proveedor.nombre}"></dd>
+
+                        <dt class="col-sm-3" th:text="#{texto.total}">Total</dt>
+                        <dd class="col-sm-9 fw-bold"
+                            th:text="${'₡' + #numbers.formatDecimal(compra.total, 1, 'COMMA', 2, 'POINT')}"></dd>
+
+                        <dt class="col-sm-3" th:text="#{texto.observaciones}">Observaciones</dt>
+                        <dd class="col-sm-9" th:text="${compra.observaciones}"></dd>
+                    </dl>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title mb-3" th:text="#{texto.productos}">Productos</h5>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th th:text="#{texto.producto}">Producto</th>
+                                    <th th:text="#{texto.cantidad}">Cantidad</th>
+                                    <th th:text="#{texto.precio.unitario}">Precio unitario</th>
+                                    <th th:text="#{texto.subtotal}">Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="d : ${detalles}">
+                                    <td th:text="${d.nombreProducto}"></td>
+                                    <td th:text="${d.cantidad}"></td>
+                                    <td th:text="${'₡' + #numbers.formatDecimal(d.precioUnitario, 1, 'COMMA', 2, 'POINT')}"></td>
+                                    <td th:text="${'₡' + #numbers.formatDecimal(d.subtotal, 1, 'COMMA', 2, 'POINT')}"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </body>
+</html>

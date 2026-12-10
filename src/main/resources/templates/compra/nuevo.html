@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+    <head th:replace="~{fragmentos/menu :: head(#{texto.registrar.compra})}"></head>
+    <body class="bg-light">
+
+        <nav th:replace="~{fragmentos/menu :: menuAdmin}"></nav>
+
+        <main class="container py-5">
+
+            <div class="card shadow-sm mx-auto" style="max-width: 900px;">
+                <div class="card-body p-4">
+
+                    <h3 class="mb-3" th:text="#{texto.registrar.compra}">Registrar compra</h3>
+
+                    <div th:replace="~{fragmentos/menu :: mensajes}"></div>
+
+                    <div th:if="${#lists.isEmpty(proveedores)}" class="alert alert-warning"
+                         th:text="#{texto.no.hay.proveedores.activos.primero.registre.uno}">
+                        No hay proveedores activos. Primero registre uno.
+                    </div>
+
+                    <form th:action="@{/compra/guardar}" method="post">
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" th:text="#{texto.proveedor.obligatorio}">Proveedor *</label>
+                                <select name="idProveedor" class="form-select" required>
+                                    <option value="" th:text="#{texto.seleccione.un.proveedor}">Seleccione un proveedor</option>
+                                    <option th:each="prov : ${proveedores}"
+                                            th:value="${prov.idProveedor}"
+                                            th:text="${prov.nombre}">
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" th:text="#{texto.observaciones}">Observaciones</label>
+                                <input type="text" name="observaciones" class="form-control" maxlength="255">
+                            </div>
+                        </div>
+
+                        <h5 class="mt-3 mb-3" th:text="#{texto.productos}">Productos</h5>
+
+                        <div class="table-responsive mb-4">
+                            <table class="table table-bordered align-middle">
+                                <thead>
+                                    <tr>
+                                        <th th:text="#{texto.producto}">Producto</th>
+                                        <th th:text="#{texto.existencias}">Existencias</th>
+                                        <th th:text="#{texto.cantidad}" style="width: 140px;">Cantidad</th>
+                                        <th th:text="#{texto.precio.unitario}" style="width: 180px;">Precio unitario</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="prod : ${productos}">
+                                        <td>
+                                            <input type="hidden" name="idProductos" th:value="${prod.id_producto}">
+                                            <span th:text="${prod.nombre}"></span>
+                                        </td>
+                                        <td th:text="${prod.existencias}"></td>
+                                        <td>
+                                            <input type="number" name="cantidades" class="form-control"
+                                                   min="0" value="0">
+                                        </td>
+                                        <td>
+                                            <input type="number" name="preciosUnitarios" class="form-control"
+                                                   min="0" step="0.01" th:value="${prod.precio}">
+                                        </td>
+                                    </tr>
+
+                                    <tr th:if="${#lists.isEmpty(productos)}">
+                                        <td colspan="4" class="text-center text-muted"
+                                            th:text="#{texto.no.hay.productos.registrados}">
+                                            No hay productos registrados.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2">
+                            <a th:href="@{/compra/listado}" class="btn btn-secondary" th:text="#{texto.cancelar}">
+                                Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-primary"
+                                    th:disabled="${#lists.isEmpty(proveedores) or #lists.isEmpty(productos)}"
+                                    th:text="#{texto.guardar}">
+                                Guardar
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </main>
+    </body>
+</html>

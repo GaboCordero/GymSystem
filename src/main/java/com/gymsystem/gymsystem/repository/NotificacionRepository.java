@@ -8,4 +8,9 @@ import java.util.List;
 @Repository
 public interface NotificacionRepository extends JpaRepository<Notificacion, Integer> {
     List<Notificacion> findByIdUsuario(Integer idUsuario);
+
+    List<Notificacion> findByIdUsuarioOrderByFechaDesc(Integer idUsuario);
+
+    boolean existsByIdUsuarioAndTipoAndMensajeAndFechaGreaterThanEqual(
+            Integer idUsuario, String tipo, String mensaje, java.time.LocalDateTime fecha);
 }

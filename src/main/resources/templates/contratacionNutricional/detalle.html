@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+    <head th:replace="~{fragmentos/menu :: head(#{texto.detalle.de.contratacion.nutricional})}"></head>
+    <body class="bg-light">
+
+        <nav th:replace="~{fragmentos/menu :: menuAdmin}"></nav>
+
+        <main class="container py-5">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="mb-0" th:text="#{texto.detalle.de.contratacion.nutricional}">Detalle de contratación nutricional</h2>
+
+                <a th:href="@{/contratacion-nutricional/listado}" class="btn btn-outline-secondary"
+                   th:text="#{texto.volver.al.listado}">
+                    Volver al listado
+                </a>
+            </div>
+
+            <div th:replace="~{fragmentos/menu :: mensajes}"></div>
+
+            <div class="row g-4">
+
+                <div class="col-lg-5">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <h5 class="card-title mb-3" th:text="#{texto.plan.nutricional}">Plan nutricional</h5>
+
+                            <dl class="row mb-0">
+                                <dt class="col-sm-5" th:text="#{texto.cliente}">Cliente</dt>
+                                <dd class="col-sm-7"
+                                    th:text="${contratacion.cliente.usuario.nombre + ' ' + contratacion.cliente.usuario.apellidos}"></dd>
+
+                                <dt class="col-sm-5" th:text="#{texto.plan.nutricional}">Plan nutricional</dt>
+                                <dd class="col-sm-7" th:text="${contratacion.planNutricional.nombre}"></dd>
+
+                                <dt class="col-sm-5" th:text="#{texto.vigencia}">Vigencia</dt>
+                                <dd class="col-sm-7"
+                                    th:text="${#temporals.format(contratacion.fechaInicio, 'dd/MM/yyyy') + ' ' + @textoIdioma.traducir('al') + ' ' + #temporals.format(contratacion.fechaFin, 'dd/MM/yyyy')}"></dd>
+
+                                <dt class="col-sm-5" th:text="#{texto.estado}">Estado</dt>
+                                <dd class="col-sm-7">
+                                    <span class="badge"
+                                          th:classappend="${contratacion.estado == 'ACTIVA'} ? 'bg-success' : (${contratacion.estado == 'PENDIENTE'} ? 'bg-warning text-dark' : 'bg-secondary')"
+                                          th:text="${@textoIdioma.traducir(contratacion.estado)}">
+                                    </span>
+                                </dd>
+
+                                <dt class="col-sm-5" th:text="#{texto.precio}">Precio</dt>
+                                <dd class="col-sm-7"
+                                    th:text="${'₡' + #numbers.formatDecimal(contratacion.precio, 1, 'COMMA', 2, 'POINT')}"></dd>
+
+                                <dt class="col-sm-5" th:text="#{texto.pagado}">Pagado</dt>
+                                <dd class="col-sm-7"
+                                    th:text="${'₡' + #numbers.formatDecimal(totalPagado, 1, 'COMMA', 2, 'POINT')}"></dd>
+
+                                <dt class="col-sm-5" th:text="#{texto.saldo.pendiente}">Saldo pendiente</dt>
+                                <dd class="col-sm-7 fw-bold"
+                                    th:text="${'₡' + #numbers.formatDecimal(saldo, 1, 'COMMA', 2, 'POINT')}"></dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <h5 class="card-title mb-3" th:text="#{texto.registrar.pago}">Registrar pago</h5>
+
+                            <div th:if="${contratacion.estado == 'VENCIDA'}" class="alert alert-secondary"
+                                 th:text="#{texto.la.contratacion.esta.vencida.no.admite.pagos}">
+                                La contratación está vencida; no admite pagos.
+                            </div>
+
+                            <div th:if="${contratacion.estado != 'VENCIDA' and saldo.signum() <= 0}"
+                                 class="alert alert-success"
+                                 th:text="#{texto.la.contratacion.esta.pagada.por.completo}">
+                                La contratación está pagada por completo.
+                            </div>
+
+                            <form th:if="${contratacion.estado != 'VENCIDA' and saldo.signum() > 0}"
+                                  th:action="@{/pago-nutricional/guardar}" method="post">
+
+                                <input type="hidden" name="idContratacion"
+                                       th:value="${contratacion.idContratacionNutricional}">
+
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label" th:text="#{texto.monto.colones.obligatorio}">Monto (₡) *</label>
+                                        <input type="number" name="monto" class="form-control"
+                                               min="0.01" step="0.01" th:max="${saldo}"
+                                               th:value="${saldo}" required>
+                                    </div>
+
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label" th:text="#{texto.metodo.de.pago.obligatorio}">Método de pago *</label>
+                                        <select name="metodoPago" class="form-select" required>
+                                            <option value="" th:text="#{texto.seleccione}">Seleccione</option>
+                                            <option th:each="metodo : ${metodosPago}"
+                                                    th:value="${metodo}" th:text="${@textoIdioma.traducir(metodo)}">
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label" th:text="#{texto.referencia}">Referencia</label>
+                                    <input type="text" name="referencia" class="form-control"
+                                           maxlength="50" th:placeholder="#{texto.numero.de.comprobante.o.sinpe}">
+                                </div>
+
+                                <div class="text-end">
+                                    <button type="submit" class="btn btn-primary" th:text="#{texto.registrar.pago}">
+                                        Registrar pago
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mt-4">
+                <div class="card-body">
+                    <h5 class="card-title mb-3" th:text="#{texto.pagos.registrados}">Pagos registrados</h5>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th th:text="#{texto.fecha}">Fecha</th>
+                                    <th th:text="#{texto.monto}">Monto</th>
+                                    <th th:text="#{texto.metodo}">Método</th>
+                                    <th th:text="#{texto.referencia}">Referencia</th>
+                                    <th th:text="#{texto.registrado.por}">Registrado por</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="pago : ${pagos}">
+                                    <td th:text="${#temporals.format(pago.fechaPago, 'dd/MM/yyyy HH:mm')}"></td>
+                                    <td th:text="${'₡' + #numbers.formatDecimal(pago.monto, 1, 'COMMA', 2, 'POINT')}"></td>
+                                    <td th:text="${@textoIdioma.traducir(pago.metodoPago)}"></td>
+                                    <td th:text="${pago.referencia}"></td>
+                                    <td th:text="${pago.usuarioRegistro.username}"></td>
+                                </tr>
+
+                                <tr th:if="${#lists.isEmpty(pagos)}">
+                                    <td colspan="5" class="text-center text-muted"
+                                        th:text="#{texto.todavia.no.hay.pagos.para.esta.contratacion}">
+                                        Todavía no hay pagos para esta contratación.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+    <head th:replace="~{fragmentos/menu :: head(#{texto.mis.reservas})}"></head>
+    <body class="bg-light">
+
+        <nav th:replace="~{fragmentos/menu :: menuCliente}"></nav>
+
+        <main class="container py-5">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="mb-0" th:text="#{texto.mis.reservas}">Mis reservas</h2>
+
+                <a th:href="@{/clases-disponibles}" class="btn btn-primary" th:text="#{texto.reservar.clase}">
+                    Reservar clase
+                </a>
+            </div>
+
+            <div th:replace="~{fragmentos/menu :: mensajes}"></div>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th th:text="#{texto.clase}">Clase</th>
+                                    <th th:text="#{texto.entrenador}">Entrenador</th>
+                                    <th th:text="#{texto.fecha}">Fecha</th>
+                                    <th th:text="#{texto.horario}">Horario</th>
+                                    <th th:text="#{texto.estado}">Estado</th>
+                                    <th th:text="#{texto.acciones}">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="reserva : ${reservas}"
+                                    th:with="activa=${reserva.estado == 'ACTIVA'},
+                                             futura=${reserva.clase.fechaHoraInicio.isAfter(ahora)}">
+
+                                    <td th:text="${reserva.clase.nombre}"></td>
+
+                                    <td th:text="${reserva.clase.entrenador.nombre + ' ' + reserva.clase.entrenador.apellidos}"></td>
+
+                                    <td th:text="${#temporals.format(reserva.clase.fechaHoraInicio, 'dd/MM/yyyy')}"></td>
+
+                                    <td th:text="${#temporals.format(reserva.clase.fechaHoraInicio, 'HH:mm') + ' - ' + #temporals.format(reserva.clase.fechaHoraFin, 'HH:mm')}"></td>
+
+                                    <td>
+                                        <span th:if="${!activa}" class="badge bg-secondary" th:text="#{texto.cancelada}">Cancelada</span>
+                                        <span th:if="${activa and !reserva.clase.activa}" class="badge bg-warning text-dark" th:text="#{texto.clase.suspendida}">Clase suspendida</span>
+                                        <span th:if="${activa and reserva.clase.activa and futura}" class="badge bg-success" th:text="#{texto.confirmada}">Confirmada</span>
+                                        <span th:if="${activa and reserva.clase.activa and !futura}" class="badge bg-dark" th:text="#{texto.realizada}">Realizada</span>
+                                    </td>
+
+                                    <td>
+                                        <form th:if="${activa and futura}" th:action="@{/reserva/cancelar}"
+                                              method="post" class="d-inline">
+                                            <input type="hidden" name="idReserva" th:value="${reserva.idReserva}">
+                                            <button type="submit" class="btn btn-outline-danger btn-sm"
+                                                    th:text="#{texto.cancelar.reserva}">
+                                                Cancelar reserva
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+
+                                <tr th:if="${#lists.isEmpty(reservas)}">
+                                    <td colspan="6" class="text-center text-muted" th:text="#{texto.no.tiene.reservas.registradas}">
+                                        No tiene reservas registradas.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </body>
+</html>

@@ -11,6 +11,7 @@ import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import java.math.BigInteger;
 
 @Service
 @RequiredArgsConstructor
@@ -147,6 +148,21 @@ public class RutinaService {
             throw new IllegalArgumentException("Uno o más campos superan la longitud permitida");
         }
 
+        String valorRepeticiones = repeticiones.trim();
+
+        if (!valorRepeticiones.matches("[1-9][0-9]*(-[1-9][0-9]*)?")) {
+            throw new IllegalArgumentException(
+                    "Ingrese repeticiones positivas o un rango ascendente");
+        }
+
+        String[] rango = valorRepeticiones.split("-");
+
+        if (rango.length == 2
+                && new BigInteger(rango[0]).compareTo(new BigInteger(rango[1])) > 0) {
+            throw new IllegalArgumentException(
+                    "Ingrese repeticiones positivas o un rango ascendente");
+        }
+
         if (descansoSegundos != null && (descansoSegundos < 0 || descansoSegundos > 600)) {
             throw new IllegalArgumentException("El descanso debe estar entre 0 y 600 segundos");
         }
@@ -158,7 +174,7 @@ public class RutinaService {
         detalle.setEjercicio(ejercicio);
         detalle.setOrden(ultimoOrden == null ? 1 : ultimoOrden + 1);
         detalle.setSeries(series);
-        detalle.setRepeticiones(repeticiones.trim());
+        detalle.setRepeticiones(valorRepeticiones);
         detalle.setDescansoSegundos(descansoSegundos);
         detalle.setIndicaciones(indicaciones);
 

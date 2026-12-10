@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+    <head th:replace="~{fragmentos/menu :: head(#{texto.clases.disponibles})}"></head>
+    <body class="bg-light">
+
+        <nav th:replace="~{fragmentos/menu :: menuCliente}"></nav>
+
+        <main class="container py-5">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="mb-0" th:text="#{texto.clases.disponibles}">Clases disponibles</h2>
+
+                <a th:href="@{/mis-reservas}" class="btn btn-outline-primary" th:text="#{texto.mis.reservas}">
+                    Mis reservas
+                </a>
+            </div>
+
+            <div th:replace="~{fragmentos/menu :: mensajes}"></div>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th th:text="#{texto.clase}">Clase</th>
+                                    <th th:text="#{texto.entrenador}">Entrenador</th>
+                                    <th th:text="#{texto.fecha}">Fecha</th>
+                                    <th th:text="#{texto.horario}">Horario</th>
+                                    <th th:text="#{texto.cupos.disponibles}">Cupos disponibles</th>
+                                    <th th:text="#{texto.acciones}">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="clase : ${clases}"
+                                    th:with="libres=${clase.cupoMaximo - (ocupacion[clase.idClase] ?: 0)},
+                                             reservada=${reservadas.contains(clase.idClase)}">
+
+                                    <td>
+                                        <div class="fw-semibold" th:text="${clase.nombre}"></div>
+                                        <small class="text-muted" th:text="${clase.descripcion}"></small>
+                                    </td>
+
+                                    <td th:text="${clase.entrenador.nombre + ' ' + clase.entrenador.apellidos}"></td>
+
+                                    <td th:text="${#temporals.format(clase.fechaHoraInicio, 'dd/MM/yyyy')}"></td>
+
+                                    <td th:text="${#temporals.format(clase.fechaHoraInicio, 'HH:mm') + ' - ' + #temporals.format(clase.fechaHoraFin, 'HH:mm')}"></td>
+
+                                    <td>
+                                        <span class="badge"
+                                              th:classappend="${libres > 0} ? 'bg-success' : 'bg-danger'"
+                                              th:text="${libres > 0} ? ${libres + ' / ' + clase.cupoMaximo} : #{texto.sin.cupos}">
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span th:if="${reservada}" class="badge bg-primary" th:text="#{texto.reservada}">Reservada</span>
+
+                                        <form th:unless="${reservada}" th:action="@{/reserva/reservar}"
+                                              method="post" class="d-inline">
+                                            <input type="hidden" name="idClase" th:value="${clase.idClase}">
+                                            <button type="submit" class="btn btn-primary btn-sm"
+                                                    th:disabled="${libres <= 0}" th:text="#{texto.reservar}">
+                                                Reservar
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+
+                                <tr th:if="${#lists.isEmpty(clases)}">
+                                    <td colspan="6" class="text-center text-muted" th:text="#{texto.no.hay.clases.disponibles.por.el.momento}">
+                                        No hay clases disponibles por el momento.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </body>
+</html>

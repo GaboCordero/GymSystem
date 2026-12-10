@@ -43,6 +43,20 @@ public class TextoIdioma {
             return traduccion;
         }
         if ("en".equals(idioma.getLanguage())) {
+            String[][] patrones = {
+                {"^Membresía vencida de (.+)$", "Expired membership for $1"},
+                {"^Membresía por vencer \\((\\d+) días\\) de (.+)$", "Membership expiring in $1 days for $2"},
+                {"^Plan nutricional vencido de (.+)$", "Expired nutrition plan for $1"},
+                {"^Plan nutricional por vencer \\((\\d+) días\\) de (.+)$", "Nutrition plan expiring in $1 days for $2"},
+                {"^Saldo pendiente de ₡(.+) en plan nutricional de (.+)$", "Outstanding balance of ₡$1 for nutrition plan of $2"},
+                {"^Saldo pendiente de ₡(.+) en membresía de (.+)$", "Outstanding balance of ₡$1 for membership of $2"},
+                {"^(.+) - Saldo: ₡(.+)$", "$1 - Balance: ₡$2"}
+            };
+            for (String[] patron : patrones) {
+                if (texto.matches(patron[0])) {
+                    return texto.replaceFirst(patron[0], patron[1]);
+                }
+            }
             if (texto.startsWith("Posee un saldo pendiente, ya pagó: ")) {
                 return texto.replace("Posee un saldo pendiente, ya pagó: ",
                         traducir("Posee un saldo pendiente, ya pagó:") + " ")

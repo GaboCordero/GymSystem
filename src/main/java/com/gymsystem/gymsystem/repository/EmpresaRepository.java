@@ -7,4 +7,9 @@ public interface EmpresaRepository extends JpaRepository<Empresa, Integer> {
 
     boolean existsByIdEmpresaAndActivoTrue(Integer idEmpresa);
 
+    boolean existsByNombreIgnoreCase(String nombre);
+
+    boolean existsByNombreIgnoreCaseAndIdEmpresaNot(
+            String nombre, Integer idEmpresa);
+
 }

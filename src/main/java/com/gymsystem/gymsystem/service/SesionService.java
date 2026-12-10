@@ -30,6 +30,22 @@ public class SesionService {
         return usuario;
     }
 
+    @Transactional(readOnly = true)
+    public Usuario obtenerUsuarioComercial(String username) {
+        Usuario usuario = usuarioRepository.findByUsername(username);
+        if (usuario == null || !usuario.isActivo()) {
+            throw new AccessDeniedException("Acceso no autorizado");
+        }
+        if (esSuperAdmin(usuario)) {
+            return usuario;
+        }
+        return obtenerUsuario(username, "ADMIN");
+    }
+
+    public boolean esSuperAdmin(Usuario usuario) {
+        return usuario.getRoles().stream().anyMatch(r -> "SUPERADMIN".equals(r.getRol()));
+    }
+
     public boolean mismaEmpresa(Usuario usuario, Integer idEmpresa) {
         return idEmpresa != null
                 && usuario.getEmpresa().getIdEmpresa().equals(idEmpresa);

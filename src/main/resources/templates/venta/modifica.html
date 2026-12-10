@@ -1,93 +1,112 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
-<head>
-    <meta charset="UTF-8">
-    <title th:text="#{texto.registrar.venta.gymsystem}">Registrar Venta - GymSystem</title>
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-light">
-    <nav th:replace="~{fragmentos/menu :: menuSegunRol}"></nav>
+    <head>
+        <meta charset="UTF-8">
+        <title th:text="#{texto.registrar.venta.gymsystem}">Registrar Venta - GymSystem</title>
+        <!-- Bootstrap CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    </head>
+    <body class="bg-light">
+        <nav th:replace="~{fragmentos/menu :: menuSegunRol}"></nav>
 
-    <div class="container py-5">
-        
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h2 th:text="#{texto.registrar.nueva.venta}">Registrar Nueva Venta</h2>
-            <a th:href="@{/venta/listado}" class="btn btn-outline-secondary btn-sm" th:text="#{texto.volver.al.listado}">Volver al listado</a>
-        </div>
+        <div class="container py-5">
 
-        <div th:if="${param.error}" class="alert alert-danger alert-dismissible fade show" role="alert">
-            <span th:text="${@textoIdioma.traducir(param.error[0])}">Error en la transacción</span>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" th:attr="aria-label=#{texto.cerrar}"></button>
-        </div>
-
-        <div class="card shadow-sm">
-            <div class="card-body">
-                <form th:action="@{/venta/guardar}" th:object="${venta}" method="post">
-                    
-                    <div class="row mb-3">
-                        <div class="col-md-4">
-                            <label class="form-label" th:text="#{texto.id.empresa.etiqueta}">ID Empresa:</label>
-                            <input type="number" th:field="*{id_empresa}" class="form-control" required placeholder="Ej. 1" th:placeholder="#{texto.ej.1}">
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label" th:text="#{texto.id.usuario.etiqueta}">ID Usuario:</label>
-                            <input type="number" th:field="*{id_usuario}" class="form-control" required placeholder="Ej. 1" th:placeholder="#{texto.ej.1}">
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label" th:text="#{texto.id.cliente.opcional.etiqueta}">ID Cliente (Opcional):</label>
-                            <input type="number" th:field="*{id_cliente}" class="form-control" placeholder="Ej. 2" th:placeholder="#{texto.ej.2}">
-                        </div>
-                    </div>
-
-                    <hr class="my-4">
-
-                    <h5 class="mb-3" th:text="#{texto.productos.a.comprar}">Productos a Comprar</h5>
-                    <div class="table-responsive mb-4">
-                        <table class="table table-bordered align-middle">
-                            <thead class="table-light">
-                                <tr>
-                                    <th th:text="#{texto.seleccionar}">Seleccionar</th>
-                                    <th th:text="#{texto.producto}">Producto</th>
-                                    <th th:text="#{texto.precio.unitario}">Precio Unitario</th>
-                                    <th th:text="#{texto.stock.disponible}">Stock Disponible</th>
-                                    <th style="width: 150px;" th:text="#{texto.cantidad}">Cantidad</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr th:each="p : ${productos}">
-                                    <td class="text-center">
-                                        <input type="hidden" name="idProductos" th:value="${p.id_producto}">
-                                        <input type="checkbox" class="form-check-input">
-                                    </td>
-                                    <td>
-                                        <span th:text="${p.nombre}">Nombre Producto</span>
-                                    </td>
-                                    <td>
-                                        <span th:text="${'$' + p.precio}">0.0</span>
-                                    </td>
-                                    <td>
-                                        <span class="badge bg-secondary" th:text="${p.existencias}">0</span>
-                                    </td>
-                                    <td>
-                                        <input type="number" name="cantidades" class="form-control form-control-sm" value="0" min="0" th:max="${p.existencias}">
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <div class="d-flex justify-content-end gap-2">
-                        <a th:href="@{/venta/listado}" class="btn btn-secondary" th:text="#{texto.cancelar}">Cancelar</a>
-                        <button type="submit" class="btn btn-primary" th:text="#{texto.finalizar.y.guardar.venta}">Finalizar y Guardar Venta</button>
-                    </div>
-
-                </form>
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 th:text="#{texto.registrar.nueva.venta}">Registrar Nueva Venta</h2>
+                <a th:href="@{/venta/listado}" class="btn btn-outline-secondary btn-sm" th:text="#{texto.volver.al.listado}">Volver al listado</a>
             </div>
+
+            <div th:replace="~{fragmentos/menu :: mensajes}"></div>
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <form th:action="@{/venta/guardar}" th:object="${venta}" method="post">
+
+                        <div class="row mb-3">
+                            <div class="col-md-4" th:if="${rolMenu == 'SUPERADMIN'}">
+                                <label class="form-label" th:text="#{texto.id.empresa.etiqueta}">ID Empresa:</label>
+                                <input type="number" th:field="*{id_empresa}" class="form-control" required placeholder="Ej. 1" th:placeholder="#{texto.ej.1}">
+                            </div>
+
+                            <div class="col-md-4">
+
+                                <label for="id_cliente"
+                                       class="form-label"
+                                       th:text="#{texto.cliente.opcional}">
+                                    Cliente (Opcional):
+                                </label>
+
+                                <select th:field="*{id_cliente}"
+                                        id="id_cliente"
+                                        class="form-select">
+
+                                    <option value=""
+                                            th:text="#{texto.sin.cliente.asociado}">
+                                        Sin cliente asociado
+                                    </option>
+
+                                    <option th:each="c : ${clientes}"
+                                            th:value="${c.idCliente}"
+                                            th:text="${c.usuario.nombre + ' ' 
+                                            + c.usuario.apellidos 
+                                            + (rolMenu == 'SUPERADMIN' 
+                                            ? ' (ID Empresa: ' 
+                                            + c.usuario.empresa.idEmpresa + ')' 
+                                            : '')}">
+                                    </option>
+
+                                </select>
+
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <h5 class="mb-3" th:text="#{texto.productos.a.comprar}">Productos a Comprar</h5>
+                        <div class="table-responsive mb-4">
+                            <table class="table table-bordered align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th th:text="#{texto.empresa.id}">Empresa ID</th>
+                                        <th th:text="#{texto.producto}">Producto</th>
+                                        <th th:text="#{texto.precio.unitario}">Precio Unitario</th>
+                                        <th th:text="#{texto.stock.disponible}">Stock Disponible</th>
+                                        <th style="width: 150px;" th:text="#{texto.cantidad}">Cantidad</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="p : ${productos}">
+                                        <td class="text-center">
+                                            <input type="hidden" name="idProductos" th:value="${p.id_producto}">
+                                            <span th:text="${p.idEmpresa}"></span>
+                                        </td>
+                                        <td>
+                                            <span th:text="${p.nombre}">Nombre Producto</span>
+                                        </td>
+                                        <td>
+                                            <span th:text="${'₡' + #numbers.formatDecimal(p.precio, 1, 'COMMA', 2, 'POINT')}">0.0</span>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-secondary" th:text="${p.existencias}">0</span>
+                                        </td>
+                                        <td>
+                                            <input type="number" name="cantidades" class="form-control form-control-sm" value="0" min="0" th:max="${p.existencias}">
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2">
+                            <a th:href="@{/venta/listado}" class="btn btn-secondary" th:text="#{texto.cancelar}">Cancelar</a>
+                            <button type="submit" class="btn btn-primary" th:text="#{texto.finalizar.y.guardar.venta}">Finalizar y Guardar Venta</button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
         </div>
 
-    </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</body>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
 </html>

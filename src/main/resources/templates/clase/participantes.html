@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+    <head th:replace="~{fragmentos/menu :: head(#{texto.participantes})}"></head>
+    <body class="bg-light">
+
+        <nav th:replace="~{fragmentos/menu :: menuEntrenador}"></nav>
+
+        <main class="container py-5">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="mb-0" th:text="#{texto.participantes.de.la.clase}">Participantes de la clase</h2>
+
+                <a th:href="@{/mis-clases}" class="btn btn-secondary" th:text="#{texto.volver.a.mis.clases}">
+                    Volver a mis clases
+                </a>
+            </div>
+
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <h6 class="text-muted mb-1" th:text="#{texto.clase}">Clase</h6>
+                            <div class="fw-semibold" th:text="${clase.nombre}"></div>
+                            <small class="text-muted" th:text="${clase.descripcion}"></small>
+                        </div>
+                        <div class="col-md-4">
+                            <h6 class="text-muted mb-1" th:text="#{texto.horario}">Horario</h6>
+                            <div th:text="${#temporals.format(clase.fechaHoraInicio, 'dd/MM/yyyy HH:mm') + ' - ' + #temporals.format(clase.fechaHoraFin, 'HH:mm')}"></div>
+                            <span th:unless="${clase.activa}" class="badge bg-secondary" th:text="#{texto.inactiva}">Inactiva</span>
+                        </div>
+                        <div class="col-md-4">
+                            <h6 class="text-muted mb-1" th:text="#{texto.cupos.ocupados}">Cupos ocupados</h6>
+                            <h3 class="mb-0 text-primary"
+                                th:text="${#lists.size(participantes) + ' / ' + clase.cupoMaximo}">0 / 0</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th th:text="#{texto.cliente}">Cliente</th>
+                                    <th th:text="#{texto.correo}">Correo</th>
+                                    <th th:text="#{texto.telefono}">Teléfono</th>
+                                    <th th:text="#{texto.fecha.de.reserva}">Fecha de reserva</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="reserva, iter : ${participantes}">
+                                    <td th:text="${iter.count}"></td>
+                                    <td th:text="${reserva.cliente.usuario.nombre + ' ' + reserva.cliente.usuario.apellidos}"></td>
+                                    <td th:text="${reserva.cliente.usuario.correo}"></td>
+                                    <td th:text="${reserva.cliente.usuario.telefono}"></td>
+                                    <td th:text="${#temporals.format(reserva.fechaReserva, 'dd/MM/yyyy HH:mm')}"></td>
+                                </tr>
+
+                                <tr th:if="${#lists.isEmpty(participantes)}">
+                                    <td colspan="5" class="text-center text-muted" th:text="#{texto.la.clase.aun.no.tiene.participantes}">
+                                        La clase aún no tiene participantes.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </body>
+</html>

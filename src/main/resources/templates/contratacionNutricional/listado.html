@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+    <head th:replace="~{fragmentos/menu :: head(#{texto.contrataciones.nutricionales})}"></head>
+    <body class="bg-light">
+
+        <nav th:replace="~{fragmentos/menu :: menuAdmin}"></nav>
+
+        <main class="container py-5">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="mb-0" th:text="#{texto.contrataciones.nutricionales}">Contrataciones nutricionales</h2>
+
+                <a th:href="@{/contratacion-nutricional/nuevo}" class="btn btn-primary"
+                   th:text="#{texto.registrar.contratacion.nutricional}">
+                    Registrar contratación nutricional
+                </a>
+            </div>
+
+            <div th:replace="~{fragmentos/menu :: mensajes}"></div>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th th:text="#{texto.cliente}">Cliente</th>
+                                    <th th:text="#{texto.plan.nutricional}">Plan nutricional</th>
+                                    <th th:text="#{texto.inicio}">Inicio</th>
+                                    <th th:text="#{texto.fin}">Fin</th>
+                                    <th th:text="#{texto.precio}">Precio</th>
+                                    <th th:text="#{texto.estado}">Estado</th>
+                                    <th th:text="#{texto.acciones}">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="c : ${contrataciones}">
+                                    <td th:text="${c.cliente.usuario.nombre + ' ' + c.cliente.usuario.apellidos}"></td>
+                                    <td th:text="${c.planNutricional.nombre}"></td>
+                                    <td th:text="${#temporals.format(c.fechaInicio, 'dd/MM/yyyy')}"></td>
+                                    <td th:text="${#temporals.format(c.fechaFin, 'dd/MM/yyyy')}"></td>
+                                    <td th:text="${'₡' + #numbers.formatDecimal(c.precio, 1, 'COMMA', 2, 'POINT')}"></td>
+                                    <td>
+                                        <span class="badge"
+                                              th:classappend="${c.estado == 'ACTIVA'} ? 'bg-success' : (${c.estado == 'PENDIENTE'} ? 'bg-warning text-dark' : 'bg-secondary')"
+                                              th:text="${@textoIdioma.traducir(c.estado)}">
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <a th:href="@{/contratacion-nutricional/detalle/{id}(id=${c.idContratacionNutricional})}"
+                                           class="btn btn-outline-primary btn-sm" th:text="#{texto.ver.pagos}">
+                                            Ver pagos
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr th:if="${#lists.isEmpty(contrataciones)}">
+                                    <td colspan="7" class="text-center text-muted"
+                                        th:text="#{texto.no.hay.contrataciones.nutricionales.registradas}">
+                                        No hay contrataciones nutricionales registradas.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </body>
+</html>

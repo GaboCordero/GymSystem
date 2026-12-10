@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+    <head th:replace="~{fragmentos/menu :: head(#{texto.proveedores})}"></head>
+    <body class="bg-light">
+
+        <nav th:replace="~{fragmentos/menu :: menuAdmin}"></nav>
+
+        <main class="container py-5">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="mb-0" th:text="#{texto.gestion.de.proveedores}">Gestión de proveedores</h2>
+
+                <a th:href="@{/proveedor/nuevo}" class="btn btn-primary" th:text="#{texto.registrar.proveedor}">
+                    Registrar proveedor
+                </a>
+            </div>
+
+            <div th:replace="~{fragmentos/menu :: mensajes}"></div>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th th:text="#{texto.nombre}">Nombre</th>
+                                    <th th:text="#{texto.contacto}">Contacto</th>
+                                    <th th:text="#{texto.telefono}">Teléfono</th>
+                                    <th th:text="#{texto.correo}">Correo</th>
+                                    <th th:text="#{texto.estado}">Estado</th>
+                                    <th th:text="#{texto.acciones}">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="p : ${proveedores}">
+                                    <td th:text="${p.nombre}"></td>
+                                    <td th:text="${p.contacto}"></td>
+                                    <td th:text="${p.telefono}"></td>
+                                    <td th:text="${p.correo}"></td>
+                                    <td>
+                                        <span th:if="${p.activo}" class="badge bg-success" th:text="#{texto.activo}">Activo</span>
+                                        <span th:unless="${p.activo}" class="badge bg-secondary" th:text="#{texto.inactivo}">Inactivo</span>
+                                    </td>
+                                    <td>
+                                        <a th:href="@{/proveedor/modificar/{id}(id=${p.idProveedor})}"
+                                           class="btn btn-outline-primary btn-sm" th:text="#{texto.editar}">
+                                            Editar
+                                        </a>
+
+                                        <form th:action="@{/proveedor/estado/{id}(id=${p.idProveedor})}"
+                                              method="post" class="d-inline">
+                                            <button type="submit" class="btn btn-sm"
+                                                    th:classappend="${p.activo} ? 'btn-outline-danger' : 'btn-outline-success'"
+                                                    th:text="${p.activo} ? #{texto.desactivar} : #{texto.activar}">
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+
+                                <tr th:if="${#lists.isEmpty(proveedores)}">
+                                    <td colspan="6" class="text-center text-muted" th:text="#{texto.no.hay.proveedores.registrados}">
+                                        No hay proveedores registrados.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </body>
+</html>
