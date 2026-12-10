@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+    <head th:replace="~{fragmentos/menu :: head(#{texto.pagos.nutricionales})}"></head>
+    <body class="bg-light">
+
+        <nav th:replace="~{fragmentos/menu :: menuAdmin}"></nav>
+
+        <main class="container py-5">
+
+            <h2 class="mb-4" th:text="#{texto.historial.de.pagos.nutricionales}">Historial de pagos nutricionales</h2>
+
+            <div th:replace="~{fragmentos/menu :: mensajes}"></div>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th th:text="#{texto.fecha}">Fecha</th>
+                                    <th th:text="#{texto.cliente}">Cliente</th>
+                                    <th th:text="#{texto.plan.nutricional}">Plan nutricional</th>
+                                    <th th:text="#{texto.monto}">Monto</th>
+                                    <th th:text="#{texto.metodo}">Método</th>
+                                    <th th:text="#{texto.referencia}">Referencia</th>
+                                    <th th:text="#{texto.acciones}">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="pago : ${pagos}">
+                                    <td th:text="${#temporals.format(pago.fechaPago, 'dd/MM/yyyy HH:mm')}"></td>
+                                    <td th:text="${pago.contratacionNutricional.cliente.usuario.nombre + ' ' + pago.contratacionNutricional.cliente.usuario.apellidos}"></td>
+                                    <td th:text="${pago.contratacionNutricional.planNutricional.nombre}"></td>
+                                    <td th:text="${'₡' + #numbers.formatDecimal(pago.monto, 1, 'COMMA', 2, 'POINT')}"></td>
+                                    <td th:text="${@textoIdioma.traducir(pago.metodoPago)}"></td>
+                                    <td th:text="${pago.referencia}"></td>
+                                    <td>
+                                        <a th:href="@{/contratacion-nutricional/detalle/{id}(id=${pago.contratacionNutricional.idContratacionNutricional})}"
+                                           class="btn btn-outline-primary btn-sm" th:text="#{texto.ver.pagos}">
+                                            Ver pagos
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr th:if="${#lists.isEmpty(pagos)}">
+                                    <td colspan="7" class="text-center text-muted" th:text="#{texto.no.hay.pagos.registrados}">
+                                        No hay pagos registrados.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+    <head th:replace="~{fragmentos/menu :: head(#{texto.mis.clases})}"></head>
+    <body class="bg-light">
+
+        <nav th:replace="~{fragmentos/menu :: menuEntrenador}"></nav>
+
+        <main class="container py-5">
+
+            <h2 class="mb-4" th:text="#{texto.mis.clases}">Mis clases</h2>
+
+            <div th:replace="~{fragmentos/menu :: mensajes}"></div>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th th:text="#{texto.clase}">Clase</th>
+                                    <th th:text="#{texto.fecha}">Fecha</th>
+                                    <th th:text="#{texto.horario}">Horario</th>
+                                    <th th:text="#{texto.cupos.ocupados}">Cupos ocupados</th>
+                                    <th th:text="#{texto.estado}">Estado</th>
+                                    <th th:text="#{texto.acciones}">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="clase : ${clases}"
+                                    th:with="ocupados=${ocupacion[clase.idClase] ?: 0},
+                                             finalizada=${clase.fechaHoraFin.isBefore(ahora)},
+                                             enCurso=${!clase.fechaHoraInicio.isAfter(ahora) and !clase.fechaHoraFin.isBefore(ahora)}">
+
+                                    <td>
+                                        <div class="fw-semibold" th:text="${clase.nombre}"></div>
+                                        <small class="text-muted" th:text="${clase.descripcion}"></small>
+                                    </td>
+
+                                    <td th:text="${#temporals.format(clase.fechaHoraInicio, 'dd/MM/yyyy')}"></td>
+
+                                    <td th:text="${#temporals.format(clase.fechaHoraInicio, 'HH:mm') + ' - ' + #temporals.format(clase.fechaHoraFin, 'HH:mm')}"></td>
+
+                                    <td th:text="${ocupados + ' / ' + clase.cupoMaximo}"></td>
+
+                                    <td>
+                                        <span th:if="${!clase.activa}" class="badge bg-secondary" th:text="#{texto.inactiva}">Inactiva</span>
+                                        <span th:if="${clase.activa and finalizada}" class="badge bg-dark" th:text="#{texto.finalizada}">Finalizada</span>
+                                        <span th:if="${clase.activa and enCurso}" class="badge bg-info text-dark" th:text="#{texto.en.curso}">En curso</span>
+                                        <span th:if="${clase.activa and !finalizada and !enCurso}" class="badge bg-success" th:text="#{texto.programada}">Programada</span>
+                                    </td>
+
+                                    <td>
+                                        <a th:href="@{/mis-clases/{id}/participantes(id=${clase.idClase})}"
+                                           class="btn btn-outline-primary btn-sm" th:text="#{texto.ver.participantes}">
+                                            Ver participantes
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr th:if="${#lists.isEmpty(clases)}">
+                                    <td colspan="6" class="text-center text-muted" th:text="#{texto.no.tiene.clases.asignadas}">
+                                        No tiene clases asignadas.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </body>
+</html>

@@ -16,5 +16,6 @@ public class Rol implements Serializable {
     @Column(name = "id_rol")
     private Integer idRol;
 
+    @Column(length = 20)
     private String rol;
 }

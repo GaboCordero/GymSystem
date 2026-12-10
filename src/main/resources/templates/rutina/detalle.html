@@ -104,9 +104,20 @@
                             </div>
 
                             <div class="col-md-3 mb-3">
-                                <label class="form-label" th:text="#{texto.repeticiones.obligatorio}">Repeticiones *</label>
-                                <input type="text" name="repeticiones" class="form-control"
-                                       maxlength="20" placeholder="12 o 10-12" required th:placeholder="#{texto.12.o.10.12}">
+                                <label class="form-label"
+                                       th:text="#{texto.repeticiones.obligatorio}">
+                                    Repeticiones *
+                                </label>
+
+                                <input type="text"
+                                       name="repeticiones"
+                                       class="form-control"
+                                       maxlength="20"
+                                       pattern="[1-9][0-9]*(\-[1-9][0-9]*)?"
+                                       th:title="#{texto.ingrese.repeticiones.positivas.o.un.rango.ascendente}"
+                                       placeholder="12 o 10-12"
+                                       th:placeholder="#{texto.12.o.10.12}"
+                                       required>
                             </div>
 
                             <div class="col-md-3 mb-3">

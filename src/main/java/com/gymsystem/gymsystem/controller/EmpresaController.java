@@ -3,6 +3,7 @@ package com.gymsystem.gymsystem.controller;
 import com.gymsystem.gymsystem.domain.Empresa;
 import com.gymsystem.gymsystem.service.EmpresaService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -30,14 +31,35 @@ public class EmpresaController {
     }
 
     @PostMapping("/guardar")
-    public String guardar(Empresa empresa, RedirectAttributes redirectAttributes) {
-        empresaService.save(empresa);
-        redirectAttributes.addFlashAttribute("mensaje", "Empresa guardada correctamente");
-        return "redirect:/empresa/listado";
+    public String guardar(Empresa empresa, Model model,
+            RedirectAttributes redirectAttributes) {
+
+        try {
+            empresaService.save(empresa);
+
+            redirectAttributes.addFlashAttribute(
+                    "mensaje", "Empresa guardada correctamente");
+
+            return "redirect:/empresa/listado";
+
+        } catch (IllegalArgumentException ex) {
+
+            model.addAttribute("error", ex.getMessage());
+
+        } catch (DataIntegrityViolationException ex) {
+
+            model.addAttribute("error",
+                    "No se pudo guardar la empresa. Revise los datos ingresados");
+        }
+
+        model.addAttribute("empresa", empresa);
+
+        return "empresa/modifica";
     }
 
     @GetMapping("/modificar/{idEmpresa}")
     public String modificar(@PathVariable Integer idEmpresa, Model model) {
+
         Empresa empresa = new Empresa();
         empresa.setIdEmpresa(idEmpresa);
         empresa = empresaService.getEmpresa(empresa);
@@ -47,6 +69,7 @@ public class EmpresaController {
         }
 
         model.addAttribute("empresa", empresa);
+
         return "empresa/modifica";
     }
 
@@ -59,9 +82,12 @@ public class EmpresaController {
         empresa = empresaService.getEmpresa(empresa);
 
         if (empresa != null) {
+
             empresa.setActivo(!empresa.isActivo());
             empresaService.save(empresa);
-            redirectAttributes.addFlashAttribute("mensaje", "Estado de la empresa actualizado correctamente");
+
+            redirectAttributes.addFlashAttribute("mensaje",
+                    "Estado de la empresa actualizado correctamente");
         }
 
         return "redirect:/empresa/listado";

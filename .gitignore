@@ -34,3 +34,5 @@ build/
 
 # Configuracion local de MySQL
 **/application-local.properties
+
+

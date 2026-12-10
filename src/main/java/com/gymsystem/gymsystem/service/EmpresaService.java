@@ -20,11 +20,33 @@ public class EmpresaService {
 
     @Transactional(readOnly = true)
     public Empresa getEmpresa(Empresa empresa) {
-        return empresaRepository.findById(empresa.getIdEmpresa()).orElse(null);
+        return empresaRepository.findById(
+                empresa.getIdEmpresa()).orElse(null);
     }
 
     @Transactional
     public void save(Empresa empresa) {
+
+        String nombre = empresa.getNombre();
+
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Complete los campos obligatorios");
+        }
+
+        nombre = nombre.strip();
+
+        boolean duplicada = empresa.getIdEmpresa() == null
+                ? empresaRepository.existsByNombreIgnoreCase(nombre)
+                : empresaRepository.existsByNombreIgnoreCaseAndIdEmpresaNot(
+                        nombre, empresa.getIdEmpresa());
+
+        if (duplicada) {
+            throw new IllegalArgumentException(
+                    "Ya existe una empresa con ese nombre");
+        }
+
+        empresa.setNombre(nombre);
         empresaRepository.save(empresa);
     }
 

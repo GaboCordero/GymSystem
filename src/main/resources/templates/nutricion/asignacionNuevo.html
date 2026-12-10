@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+    <head th:replace="~{fragmentos/menu :: head(#{texto.asignar.plan.nutricional})}"></head>
+    <body class="bg-light">
+
+        <nav th:replace="~{fragmentos/menu :: menuEntrenador}"></nav>
+
+        <main class="container py-5">
+
+            <div class="card shadow-sm mx-auto" style="max-width: 700px;">
+                <div class="card-body p-4">
+
+                    <h3 class="mb-3" th:text="#{texto.asignar.plan.nutricional.a.un.cliente}">Asignar plan nutricional a un cliente</h3>
+
+                    <p class="text-muted" th:text="#{texto.si.el.cliente.ya.tenia.un.plan.nutricional.ese.queda.en.el.historial.y.el.nuevo.pasa.a.ser.su.plan.actual}">
+                        Si el cliente ya tenía un plan nutricional, ese queda en el historial y
+                        el nuevo pasa a ser su plan actual.
+                    </p>
+
+                    <div th:replace="~{fragmentos/menu :: mensajes}"></div>
+
+                    <div th:if="${#lists.isEmpty(clientes)}" class="alert alert-warning" th:text="#{texto.no.hay.clientes.activos.en.el.gimnasio}">
+                        No hay clientes activos en el gimnasio.
+                    </div>
+
+                    <div th:if="${#lists.isEmpty(planesNutricionales)}" class="alert alert-warning" th:text="#{texto.no.hay.planes.nutricionales.activos.primero.cree.uno}">
+                        No hay planes nutricionales activos. Primero cree uno.
+                    </div>
+
+                    <form th:action="@{/nutricion/asignacion/guardar}" method="post">
+
+                        <div class="mb-3">
+                            <label class="form-label" th:text="#{texto.cliente.obligatorio}">Cliente *</label>
+                            <select name="idCliente" class="form-select" required>
+                                <option value="" th:text="#{texto.seleccione.un.cliente}">Seleccione un cliente</option>
+                                <option th:each="cliente : ${clientes}"
+                                        th:value="${cliente.idCliente}"
+                                        th:text="${cliente.usuario.nombre + ' ' + cliente.usuario.apellidos + ' (' + cliente.usuario.username + ')'}">
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" th:text="#{texto.plan.nutricional.obligatorio}">Plan nutricional *</label>
+                            <select name="idPlanNutricional" class="form-select" required>
+                                <option value="" th:text="#{texto.seleccione.un.plan.nutricional}">Seleccione un plan nutricional</option>
+                                <option th:each="plan : ${planesNutricionales}"
+                                        th:value="${plan.idPlanNutricional}"
+                                        th:selected="${plan.idPlanNutricional == idPlanSeleccionado}"
+                                        th:text="${plan.nombre}">
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label" th:text="#{texto.observaciones}">Observaciones</label>
+                            <textarea name="observaciones" class="form-control"
+                                      rows="3" maxlength="255"></textarea>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2">
+                            <a th:href="@{/nutricion/asignacion/listado}" class="btn btn-secondary" th:text="#{texto.cancelar}">
+                                Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-primary"
+                                    th:disabled="${#lists.isEmpty(clientes) or #lists.isEmpty(planesNutricionales)}" th:text="#{texto.asignar.plan.nutricional}">
+                                Asignar plan nutricional
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </main>
+    </body>
+</html>

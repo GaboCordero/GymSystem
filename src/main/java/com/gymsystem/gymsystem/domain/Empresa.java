@@ -16,8 +16,11 @@ public class Empresa implements Serializable {
     @Column(name = "id_empresa")
     private Integer idEmpresa;
 
+    @Column(length = 100)
     private String nombre;
+    @Column(length = 25)
     private String telefono;
+    @Column(length = 100)
     private String correo;
     private String direccion;
     private boolean activo = true;

@@ -23,8 +23,8 @@ public class HistorialController {
 
         List<Pago> pagos = historialService.getPagos(username);
 
-        List<Asistencia> asistencias =
-                historialService.getAsistencias(username);
+        List<Asistencia> asistencias
+                = historialService.getAsistencias(username);
 
         model.addAttribute("pagos", pagos);
         model.addAttribute("asistencias", asistencias);

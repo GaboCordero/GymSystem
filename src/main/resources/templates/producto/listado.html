@@ -29,6 +29,10 @@
                             <thead>
                                 <tr>
                                     <th>ID</th>
+                                    <th th:if="${rolMenu == 'SUPERADMIN'}" th:text="#{texto.empresa.id}">Empresa ID</th>
+                                    <th th:text="#{texto.producto.imagen}">
+                                        Imagen
+                                    </th>
                                     <th th:text="#{texto.nombre}">Nombre</th>
                                     <th th:text="#{texto.descripcion}">Descripción</th>
                                     <th th:text="#{texto.precio}">Precio</th>
@@ -40,9 +44,26 @@
                             <tbody>
                                 <tr th:each="p : ${productos}">
                                     <td th:text="${p.id_producto}">1</td>
+                                    <td th:if="${rolMenu == 'SUPERADMIN'}" th:text="${p.idEmpresa}"></td>
+                                    <td>
+                                        <img th:if="${p.rutaImagen != null}"
+                                             th:src="@{/producto/imagen/{id}(id=${p.id_producto})}"
+                                             th:alt="${p.nombre}"
+                                             class="img-thumbnail"
+                                             loading="lazy"
+                                             style="width: 70px;
+                                             height: 70px;
+                                             object-fit: contain;">
+
+                                        <span th:if="${p.rutaImagen == null}"
+                                              class="text-muted"
+                                              th:text="#{texto.producto.sin.imagen}">
+                                            Sin imagen
+                                        </span>
+                                    </td>
                                     <td th:text="${p.nombre}">Producto</td>
                                     <td th:text="${p.descripcion}">Descripción</td>
-                                    <td th:text="${p.precio}">0.00</td>
+                                    <td th:text="${'₡' + #numbers.formatDecimal(p.precio, 1, 'COMMA', 2, 'POINT')}">0.00</td>
                                     <td th:text="${p.existencias}">0</td>
                                     <td>
                                         <span th:if="${p.activo}" class="badge bg-success" th:text="#{texto.activo}">Activo</span>
@@ -53,15 +74,15 @@
                                            class="btn btn-outline-primary btn-sm" th:text="#{texto.editar}">
                                             Editar
                                         </a>
-                                        <a th:href="@{/producto/estado/{id}(id=${p.id_producto})}" 
-                                           class="btn btn-sm"
-                                           th:classappend="${p.activo} ? 'btn-outline-danger' : 'btn-outline-success'"
-                                           th:text="${p.activo} ? #{texto.desactivar} : #{texto.activar}">
-                                        </a>
+                                        <form th:action="@{/producto/estado/{id}(id=${p.id_producto})}" method="post" class="d-inline">
+                                            <button type="submit" class="btn btn-sm"
+                                                    th:classappend="${p.activo} ? 'btn-outline-danger' : 'btn-outline-success'"
+                                                    th:text="${p.activo} ? #{texto.desactivar} : #{texto.activar}"></button>
+                                        </form>
                                     </td>
                                 </tr>
                                 <tr th:if="${#lists.isEmpty(productos)}">
-                                    <td colspan="7" class="text-center text-muted py-4" th:text="#{texto.no.hay.productos.registrados}">No hay productos registrados.</td>
+                                    <td th:colspan="${rolMenu == 'SUPERADMIN'} ? 9 : 8" class="text-center text-muted py-4" th:text="#{texto.no.hay.productos.registrados}">No hay productos registrados.</td>
                                 </tr>
                             </tbody>
                         </table>

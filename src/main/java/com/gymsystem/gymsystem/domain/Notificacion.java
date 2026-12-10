@@ -8,13 +8,21 @@ import java.time.LocalDateTime;
 @Table(name = "notificacion")
 @Data
 public class Notificacion {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id_notificacion;
+    @Column(name = "id_notificacion")
+    private Integer idNotificacion;
+
     private Integer idUsuario;
+
+    @Column(length = 50)
     private String tipo;
+
     @Column(columnDefinition = "TEXT")
     private String mensaje;
+
     private LocalDateTime fecha;
+
     private boolean leida = false;
 }

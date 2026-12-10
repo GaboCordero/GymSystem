@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+    <head th:replace="~{fragmentos/menu :: head(#{texto.planes.nutricionales})}"></head>
+    <body class="bg-light">
+
+        <nav th:replace="~{fragmentos/menu :: menuEntrenador}"></nav>
+
+        <main class="container py-5">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="mb-0" th:text="#{texto.planes.nutricionales}">Planes nutricionales</h2>
+
+                <div class="d-flex gap-2">
+                    <a th:href="@{/nutricion/nuevo}" class="btn btn-primary" th:text="#{texto.crear.plan.nutricional}">
+                        Crear plan nutricional
+                    </a>
+                </div>
+            </div>
+
+            <div th:replace="~{fragmentos/menu :: mensajes}"></div>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th th:text="#{texto.nombre}">Nombre</th>
+                                    <th th:text="#{texto.objetivo}">Objetivo</th>
+                                    <th th:text="#{texto.descripcion}">Descripción</th>
+                                    <th th:text="#{texto.estado}">Estado</th>
+                                    <th th:text="#{texto.acciones}">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="plan : ${planesNutricionales}">
+                                    <td th:text="${plan.nombre}"></td>
+                                    <td th:text="${plan.objetivo}"></td>
+                                    <td th:text="${plan.descripcion}"></td>
+                                    <td>
+                                        <span th:if="${plan.activo}" class="badge bg-success" th:text="#{texto.activa}">Activa</span>
+                                        <span th:unless="${plan.activo}" class="badge bg-secondary" th:text="#{texto.inactiva}">Inactiva</span>
+                                    </td>
+                                    <td>
+                                        <a th:href="@{/nutricion/asignacion/nuevo(idPlanNutricional=${plan.idPlanNutricional})}"
+                                           class="btn btn-outline-primary btn-sm" th:text="#{texto.asignar.a.cliente}">
+                                            Asignar a cliente
+                                        </a>
+
+                                        <a th:href="@{/nutricion/modificar/{id}(id=${plan.idPlanNutricional})}"
+                                           class="btn btn-outline-secondary btn-sm" th:text="#{texto.editar}">
+                                            Editar
+                                        </a>
+
+                                        <form th:action="@{/nutricion/estado/{id}(id=${plan.idPlanNutricional})}"
+                                              method="post" class="d-inline">
+                                            <button type="submit" class="btn btn-sm"
+                                                    th:classappend="${plan.activo} ? 'btn-outline-danger' : 'btn-outline-success'"
+                                                    th:text="${plan.activo} ? #{texto.desactivar} : #{texto.activar}">
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+
+                                <tr th:if="${#lists.isEmpty(planesNutricionales)}">
+                                    <td colspan="5" class="text-center text-muted" th:text="#{texto.no.hay.planes.nutricionales.registrados}">
+                                        No hay planes nutricionales registrados.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </body>
+</html>

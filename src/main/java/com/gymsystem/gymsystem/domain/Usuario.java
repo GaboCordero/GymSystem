@@ -21,11 +21,16 @@ public class Usuario implements Serializable {
     @JoinColumn(name = "id_empresa")
     private Empresa empresa;
 
+    @Column(length = 50)
     private String username;
     private String password;
+    @Column(length = 50)
     private String nombre;
+    @Column(length = 75)
     private String apellidos;
+    @Column(length = 100)
     private String correo;
+    @Column(length = 25)
     private String telefono;
     private boolean activo = true;
 

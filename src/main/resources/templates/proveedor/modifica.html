@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+    <head th:replace="~{fragmentos/menu :: head(#{texto.proveedor})}"></head>
+    <body class="bg-light">
+
+        <nav th:replace="~{fragmentos/menu :: menuAdmin}"></nav>
+
+        <main class="container py-5">
+
+            <div class="card shadow-sm mx-auto" style="max-width: 700px;">
+                <div class="card-body p-4">
+
+                    <h3 class="mb-3"
+                        th:text="${proveedor.idProveedor == null} ? #{texto.registrar.proveedor} : #{texto.editar.proveedor}">
+                    </h3>
+
+                    <div th:replace="~{fragmentos/menu :: mensajes}"></div>
+
+                    <form th:action="@{/proveedor/guardar}" th:object="${proveedor}" method="post">
+
+                        <input type="hidden" th:field="*{idProveedor}">
+
+                        <div class="mb-3">
+                            <label class="form-label" th:text="#{texto.nombre.obligatorio}">Nombre *</label>
+                            <input type="text" th:field="*{nombre}" class="form-control"
+                                   maxlength="100" required>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" th:text="#{texto.contacto}">Contacto</label>
+                                <input type="text" th:field="*{contacto}" class="form-control"
+                                       maxlength="100">
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" th:text="#{texto.telefono}">Teléfono</label>
+                                <input type="text" th:field="*{telefono}" class="form-control"
+                                       maxlength="25">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" th:text="#{texto.correo.electronico}">Correo electrónico</label>
+                            <input type="email" th:field="*{correo}" class="form-control"
+                                   maxlength="100">
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label" th:text="#{texto.direccion}">Dirección</label>
+                            <input type="text" th:field="*{direccion}" class="form-control"
+                                   maxlength="200">
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2">
+                            <a th:href="@{/proveedor/listado}" class="btn btn-secondary" th:text="#{texto.cancelar}">
+                                Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-primary" th:text="#{texto.guardar}">
+                                Guardar
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </main>
+    </body>
+</html>
