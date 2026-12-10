@@ -99,7 +99,7 @@ Además de las historias de usuario, se realizaron ajustes de validación, segur
 1. Clonar la rama `main` del repositorio y abrir el proyecto en NetBeans o un IDE compatible con Maven.
 2. Instalar Java 21 y disponer de MySQL.
 3. Crear la base de datos mediante el script SQL final incluido en el repositorio. Usar el nombre de base de datos que corresponda al script.
-4. Adaptar la configuración de application.properties a la base de datos local:
+4. Adaptar la configuración de application-local.properties a la base de datos local:
 
    ```properties
    spring.datasource.url=jdbc:mysql://localhost:3306/gymsystem_final
