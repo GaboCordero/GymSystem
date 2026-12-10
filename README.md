@@ -1,156 +1,127 @@
-**Proyecto del curso Desarrollo de Aplicaciones Web y Patrones — Grupo 7**
+# GymSystem
 
-## Descripción
+**Proyecto académico — Desarrollo de Aplicaciones Web y Patrones | Grupo 7**
 
-GymSystem es una aplicación web multiempresa orientada a la administración de gimnasios. Su objetivo es centralizar la gestión de empresas, usuarios y clientes, junto con procesos de membresías, entrenamiento, clases grupales, nutrición, inventario, compras y alertas administrativas. El sistema contempla distintos roles de acceso para mantener separada la información de cada gimnasio.
+GymSystem es una aplicación web multiempresa diseñada para administrar gimnasios desde una plataforma centralizada. Permite gestionar clientes, membresías, pagos, asistencia, entrenamiento, clases grupales, servicios nutricionales e inventario, manteniendo la información de cada gimnasio separada y controlando el acceso según el rol del usuario.
 
-## Tecnologías y requisitos
+El proyecto se desarrolló en tres avances: diseño y prototipado, implementación de funcionalidades principales e integración de los módulos restantes. La versión final incorpora las 25 historias de usuario y se encuentra desplegada en la nube.
 
-- **Java 21** y **Spring Boot 4.1.2**, con Maven.
-- **Spring MVC, Spring Security, Spring Data JPA y Thymeleaf**.
-- **Bootstrap** para las interfaces.
-- **MySQL Server** y **MySQL Workbench** para la base de datos.
-- **NetBeans** (el equipo ha trabajado con NetBeans 31) u otro IDE compatible con Maven.
+## Funcionalidades principales
 
-Las dependencias utilizadas están declaradas en `pom.xml`.
+- Gestión de gimnasios, usuarios y clientes.
+- Administración de planes, membresías, pagos y asistencias.
+- Dashboard con indicadores y gráficos administrativos.
+- Gestión de ejercicios, rutinas y asignaciones de entrenamiento.
+- Clases grupales, horarios, capacidad y reservas.
+- Planes nutricionales, contrataciones y pagos asociados.
+- Inventario, imágenes de productos, ventas, proveedores y compras.
+- Notificaciones, alertas administrativas e historial de operaciones.
+- Internacionalización de la interfaz en español e inglés.
 
-## Configuración y ejecución local
+## Roles del sistema
 
-1. Clonar el repositorio desde [GitHub](https://github.com/GaboCordero/GymSystem), utilizando la rama `main`, y abrir la carpeta que contiene `pom.xml` en NetBeans.
-2. Iniciar MySQL Server y ejecutar en MySQL Workbench el script SQL del directorio `database/` para crear la base `gymsystem` y sus tablas. Verificar que se use la versión más reciente del script después de integrar los módulos del equipo.
-3. Crear el archivo `src/main/resources/application-local.properties` con la configuración propia de cada computadora:
+| Rol | Responsabilidad |
+|---|---|
+| SUPERADMIN | Administración global de gimnasios y usuarios autorizados. |
+| ADMIN | Gestión administrativa y comercial de su gimnasio. |
+| ENTRENADOR | Gestión de entrenamiento, clientes asignados, clases y planes nutricionales. |
+| CLIENTE | Consulta de rutinas, historial, nutrición, reservas y notificaciones propias. |
+
+La autenticación utiliza Spring Security y el acceso se controla según el rol y la empresa asociada.
+
+## Tecnologías
+
+| Área | Tecnologías |
+|---|---|
+| Backend | Java 21, Spring Boot, Spring MVC, Spring Security, Spring Data JPA |
+| Frontend | Thymeleaf, HTML, CSS, JavaScript y Bootstrap |
+| Base de datos | MySQL, MySQL Workbench, Aiven |
+| Imágenes | Firebase / Google Cloud Storage |
+| Compilación y desarrollo | Maven, NetBeans |
+| Diseño y colaboración | Figma, Git, GitHub |
+| Despliegue | Docker, Render |
+
+## Arquitectura
+
+La aplicación sigue el patrón MVC, separando los controladores, servicios, repositorios, entidades y vistas. Los datos relacionales se almacenan en MySQL y las imágenes de productos en Firebase Storage; la base de datos conserva sus rutas de referencia.
+
+```mermaid
+flowchart TD
+    U[Usuarios] --> R[Render · Docker]
+    G[GitHub · main] -->|Despliegue| R
+    R --> A[GymSystem · Spring Boot]
+    A <-->|Datos| D[(Aiven · MySQL)]
+    A <-->|Imágenes| F[Firebase Storage]
+```
+
+## Historias de usuario
+
+### Primer avance — Diseño y planificación
+
+Se definieron las 25 historias de usuario, los roles, los criterios de aceptación, la navegación y el prototipo interactivo en Figma.
+
+### Segundo y tercer avance — Implementación
+
+| ID | Historia de usuario | Avance | Estado |
+|---|---|---|---|
+| HU-01 | Registrar y gestionar empresas (gimnasios). | 2 | Completada |
+| HU-02 | Inicio de sesión y acceso según rol y empresa. | 2 | Completada |
+| HU-03 | Gestión de usuarios (entrenadores y clientes). | 2 | Completada |
+| HU-04 | Crear y gestionar planes de membresía. | 2 | Completada |
+| HU-05 | Registro de clientes y asignación de membresías. | 2 | Completada |
+| HU-06 | Registrar pagos de membresías. | 2 | Completada |
+| HU-07 | Registrar asistencia de clientes. | 3 | Completada |
+| HU-08 | Dashboard de ingresos, clientes y asistencia. | 3 | Completada |
+| HU-09 | Gestión de clases, horarios y capacidad. | 3 | Completada |
+| HU-10 | Consulta de clases y participantes del entrenador. | 3 | Completada |
+| HU-11 | Reserva y cancelación de cupos. | 3 | Completada |
+| HU-12 | Registrar ejercicios y crear rutinas. | 2 | Completada |
+| HU-13 | Asignar rutinas a clientes. | 2 | Completada |
+| HU-14 | Consultar clientes asignados a entrenadores. | 3 | Completada |
+| HU-15 | Permitir al cliente consultar su rutina. | 2 | Completada |
+| HU-16 | Crear y asignar planes nutricionales. | 3 | Completada |
+| HU-17 | Registrar contratación y cobro de planes nutricionales. | 3 | Completada |
+| HU-18 | Gestionar productos e inventario. | 2 | Completada |
+| HU-19 | Gestión de proveedores y compras. | 3 | Completada |
+| HU-20 | Registrar ventas y descontar existencias. | 2 | Completada |
+| HU-21 | Alertas administrativas de pagos y vencimientos. | 3 | Completada |
+| HU-22 | Notificar pagos pendientes y vencimientos. | 2 | Completada |
+| HU-23 | Notificar al cliente cuando se le asigne una rutina. | 2 | Completada |
+| HU-24 | Historial de pagos y asistencias. | 3 | Completada |
+| HU-25 | Internacionalización español/inglés. | 3 | Completada |
+
+## Mejoras finales de integración
+
+Además de las historias de usuario, se realizaron ajustes de validación, seguridad multiempresa, navegación mediante menús desplegables, traducción de mensajes, selección de clientes por nombre en ventas y carga de imágenes de productos mediante Firebase.
+
+## Ejecución local
+
+1. Clonar la rama `main` del repositorio y abrir el proyecto en NetBeans o un IDE compatible con Maven.
+2. Instalar Java 21 y disponer de MySQL.
+3. Crear la base de datos mediante el script SQL final incluido en el repositorio. Usar el nombre de base de datos que corresponda al script.
+4. Adaptar la configuración de application.properties a la base de datos local:
 
    ```properties
-   spring.datasource.url=jdbc:mysql://localhost:3306/gymsystem
-   spring.datasource.username=TU_USUARIO_MYSQL
-   spring.datasource.password=TU_CONTRASENA_MYSQL
+   spring.datasource.url=jdbc:mysql://localhost:3306/gymsystem_final
+   spring.datasource.username=TU_USUARIO
+   spring.datasource.password=TU_CONTRASENA
    ```
 
-4. Comprobar que `application.properties` active el perfil `local`. **No subir `application-local.properties` ni contraseñas a GitHub.**
-5. En una base de datos nueva, inicializar la cuenta `SUPERADMIN` con `AdminInicialConfig`: configurar las variables de entorno `GYMSYSTEM_ADMIN_USERNAME` y `GYMSYSTEM_ADMIN_PASSWORD`, y habilitar temporalmente `gymsystem.admin.inicializar=true` en `application-local.properties`. Ejecutar la aplicación y luego cambiar esa propiedad a `false`. Si la cuenta ya existe, el inicializador no reemplaza sus credenciales.
-6. Ejecutar **Clean and Build** y luego **Run Project**. Acceder a **http://localhost:8080/login** (puerto predeterminado, salvo configuración distinta).
+   Ajustar el nombre de la base si el script utiliza otro esquema.
 
-El script SQL crea la estructura necesaria, pero no necesariamente incluye usuarios de prueba ni los datos locales de otros integrantes. Después de iniciar sesión como `SUPERADMIN` se pueden crear gimnasios y administradores para realizar las pruebas correspondientes.
+5. Para una instalación nueva sin SUPERADMIN, configurar las variables `GYMSYSTEM_ADMIN_USERNAME` y `GYMSYSTEM_ADMIN_PASSWORD`, habilitar temporalmente `gymsystem.admin.inicializar=true` en application.properties y deshabilitar esta propiedad una vez creada la cuenta.
+6. Para utilizar las imágenes, consultar con el grupo para obtener el archivo firebase-credentials.json, que va en la carpeta firebase que se debe crear en Other Resources.
+7. Ejecutar **Clean and Build** y **Run Project**. Acceder a `http://localhost:8080/login`.
 
-## Ajustes finales de integración
+## Despliegue en la nube
 
-- El inventario y las ventas se limitan al gimnasio del ADMIN; el SUPERADMIN conserva el acceso global. La venta registra automáticamente el usuario en sesión y verifica que el cliente y los productos pertenezcan a la empresa seleccionada.
-- Los importes de productos, ventas y compras se manejan con decimales en colones. Se validan existencias, cantidades, precios y pagos.
-- Las notificaciones se consultan por el usuario autenticado; las alertas incluyen saldos pendientes de membresías y nutrición. Las contrataciones nutricionales se actualizan al vencer.
-- Se ampliaron los mensajes español/inglés de los módulos nuevos.
+La versión final se ejecuta en Render mediante un Dockerfile de compilación y ejecución con Java 21. Aiven proporciona la base de datos MySQL y Firebase Storage almacena las imágenes de productos.
 
-Para una instalación nueva basta con `database/gymsystem.sql`. Si ya existen las 26 tablas de la versión integrada anterior, realizar un respaldo y revisar `database/migraciones/01_verificar_integracion.sql` antes de ejecutar una sola vez `02_actualizar_integracion.sql`. Si hay registros inconsistentes o restricciones ya creadas, detenerse y revisar antes de aplicar los ALTER TABLE. No ejecutar la migración sobre una instalación nueva. Los avisos antiguos de membresía pueden requerir revisión manual de su destinatario.
+## Equipo y metodología
 
-## Historias de usuario y estado del proyecto
+Proyecto desarrollado de manera colaborativa por tres integrantes del Grupo 7. El equipo distribuyó las historias de usuario por avance, trabajó en ramas individuales de Git y utilizó Pull Requests para integrar los cambios en la rama principal.
 
-El proyecto contempla 25 historias de usuario. En el segundo avance se implementaron 13 y en el tercer avance las 12 restantes, por lo que el sistema cubre las 25. El trabajo se distribuyó entre los tres integrantes del equipo, utilizando ramas individuales y Pull Requests para integrar los cambios en `main`.
+## Estado final
 
-### Tercer avance
+Proyecto finalizado con 25 historias de usuario implementadas, pruebas funcionales realizadas por el equipo y despliegue en la nube operativo.
 
-#### Integrante 1 — Administración y seguimiento
-
-Continuación de empresas, usuarios y clientes.
-
-| Historia | Funcionalidad |
-|---|---|
-| HU-07 | Registrar asistencia de clientes. |
-| HU-08 | Dashboard de ingresos, clientes y asistencia. |
-| HU-14 | Consultar clientes asignados a entrenadores. |
-| HU-24 | Historial de pagos y asistencias. |
-| HU-25 | Internacionalización español/inglés. |
-
-**Responsabilidades técnicas:** Registro de asistencias, consultas de información administrativa, estadísticas, historial de clientes y archivos de idioma para la interfaz.
-
-#### Integrante 2 — Clases grupales y reservas
-
-Continuación de entrenamiento y rutinas.
-
-| Historia | Funcionalidad |
-|---|---|
-| HU-09 | Gestión de clases, horarios y capacidad. |
-| HU-10 | Consulta de clases y participantes del entrenador. |
-| HU-11 | Reserva y cancelación de cupos. |
-
-**Responsabilidades técnicas:** Creación de entidades y relaciones para clases y reservas, validación de cupos, asignación de entrenadores y consulta de participantes.
-
-#### Integrante 3 — Nutrición, compras y alertas
-
-Ampliación de servicios comerciales y notificaciones.
-
-| Historia | Funcionalidad |
-|---|---|
-| HU-16 | Crear y asignar planes nutricionales. |
-| HU-17 | Registrar contratación y cobro de planes nutricionales. |
-| HU-19 | Gestión de proveedores y compras. |
-| HU-21 | Alertas administrativas de pagos y vencimientos. |
-
-**Responsabilidades técnicas:** Planes nutricionales y su asignación a clientes, contratación y pagos de planes nutricionales, proveedores y compras con actualización de existencias, y alertas al administrador sobre pagos pendientes y vencimientos.
-
-#### Pantallas por rol
-
-| Rol | Ruta | Funcionalidad |
-|---|---|---|
-| ADMIN | `/asistencia/listado` | Registro de asistencias (HU-07). |
-| ADMIN | `/dashboard/listado` | Dashboard de ingresos, clientes y asistencia (HU-08). |
-| ADMIN | `/clase/listado` | Gestión de clases grupales (HU-09). |
-| ADMIN | `/contratacion-nutricional/listado` | Contratación de planes nutricionales (HU-17). |
-| ADMIN | `/pago-nutricional/listado` | Pagos de planes nutricionales (HU-17). |
-| ADMIN | `/proveedor/listado` | Proveedores (HU-19). |
-| ADMIN | `/compra/listado` | Compras a proveedores (HU-19). |
-| ADMIN | `/alertas-admin/listado` | Alertas administrativas (HU-21). |
-| ENTRENADOR | `/asignacion/clientes` | Clientes asignados (HU-14). |
-| ENTRENADOR | `/mis-clases` | Clases y participantes del entrenador (HU-10). |
-| ENTRENADOR | `/nutricion/listado` | Planes nutricionales (HU-16). |
-| ENTRENADOR | `/nutricion/asignacion/listado` | Asignación de planes nutricionales (HU-16). |
-| CLIENTE | `/mi-historial` | Historial de pagos y asistencias (HU-24). |
-| CLIENTE | `/clases-disponibles` | Clases disponibles para reservar (HU-11). |
-| CLIENTE | `/mis-reservas` | Reservas y cancelaciones (HU-11). |
-| CLIENTE | `/mi-plan-nutricional` | Plan nutricional asignado (HU-16). |
-| Todos | `?lang=es` / `?lang=en` | Cambio de idioma desde el menú (HU-25). |
-
-#### Tablas agregadas en el tercer avance
-
-`asistencia`, `clase_grupal`, `reserva_clase`, `plan_nutricional`, `plan_nutricional_cliente`, `contratacion_nutricional`, `pago_nutricional`, `proveedor`, `compra` y `detalle_compra`. Todas se crean con el script `database/gymsystem.sql`.
-
-### Segundo avance
-
-#### Integrante 1 — Base del sistema y gestión de usuarios
-
-| Historia | Funcionalidad |
-|---|---|
-| HU-01 | Registrar y gestionar empresas (gimnasios). |
-| HU-02 | Inicio de sesión y acceso según rol y empresa. |
-| HU-03 | Gestión de usuarios (entrenadores y clientes). |
-| HU-05 | Registro de clientes y asignación de membresías. |
-
-**Responsabilidades técnicas:** Configuración inicial del proyecto Spring Boot, autenticación y control de acceso, gestión de empresas y usuarios, CRUD de clientes y separación de datos por gimnasio.
-
-#### Integrante 2 — Membresías y entrenamiento
-
-| Historia | Funcionalidad |
-|---|---|
-| HU-04 | Crear y gestionar planes de membresía. |
-| HU-06 | Registrar pagos de membresías. |
-| HU-12 | Registrar ejercicios y crear rutinas. |
-| HU-13 | Asignar rutinas a clientes. |
-| HU-15 | Permitir al cliente consultar su rutina. |
-
-**Responsabilidades técnicas:** CRUD de membresías, registro de pagos y actualización de vigencia, gestión de ejercicios y rutinas, asignación a clientes y vista de consulta de rutinas.
-
-#### Integrante 3 — Inventario, ventas y notificaciones
-
-| Historia | Funcionalidad |
-|---|---|
-| HU-18 | Gestionar productos e inventario. |
-| HU-20 | Registrar ventas y descontar existencias. |
-| HU-22 | Notificar pagos pendientes y vencimientos. |
-| HU-23 | Notificar al cliente cuando se le asigne una rutina. |
-
-**Responsabilidades técnicas:** Gestión de productos e inventario, registro de ventas con actualización de existencias y notificaciones relacionadas con membresías y rutinas.
-
-### Resumen
-
-| Concepto | Segundo avance | Tercer avance | Total |
-|---|---|---|---|
-| Historias implementadas | 13 | 12 | 25 de 25 |
-| Porcentaje acumulado | 52 % | 100 % | 100 % |
