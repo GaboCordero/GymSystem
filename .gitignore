@@ -32,7 +32,7 @@ build/
 ### VS Code ###
 .vscode/
 
-# Configuracion local de MySQL
-**/application-local.properties
+# Credenciales privadas de Firebase
+firebase-credentials.json
 
 
